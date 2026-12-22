@@ -1,0 +1,68 @@
+/*
+ * Phone mockup around the app screens. Every length is in em on a root font-size of
+ * "1px of the 393 × 852 screen"; the parent sets --phone-unit.
+ */
+.phone {
+  position: relative;
+  width: 417em;
+  height: 876em;
+  padding: 12em;
+  border-radius: 68em;
+  font-size: var(--phone-unit, 1px);
+  background: linear-gradient(150deg, var(--neutral-800), var(--neutral-950) 55%);
+  box-shadow:
+    inset 0 0 0 2em var(--alpha-white-16),
+    inset 0 0 0 5em var(--neutral-950),
+    0 40em 90em var(--alpha-neutral-900-16),
+    0 10em 24em var(--alpha-neutral-900-16);
+}
+
+.button {
+  position: absolute;
+  width: 4em;
+  border-radius: 2em;
+  background: var(--neutral-800);
+}
+
+.buttonAction {
+  left: -3em;
+  top: 150em;
+  height: 70em;
+}
+
+.buttonPower {
+  right: -3em;
+  top: 200em;
+  height: 110em;
+}
+
+.display {
+  position: relative;
+  width: 393em;
+  height: 852em;
+  overflow: hidden;
+  border-radius: 56em;
+  background: var(--neutral-50);
+  isolation: isolate;
+}
+
+.island {
+  position: absolute;
+  z-index: 20;
+  top: 11.5em;
+  left: 50%;
+  width: 104em;
+  height: 31em;
+  border-radius: 16em;
+  translate: -50% 0;
+  background: var(--c-black);
+}
+
+.glare {
+  position: absolute;
+  z-index: 20;
+  inset: 0;
+  border-radius: inherit;
+  background: linear-gradient(115deg, var(--alpha-white-16) 0%, var(--alpha-white-0) 32%);
+  pointer-events: none;
+}

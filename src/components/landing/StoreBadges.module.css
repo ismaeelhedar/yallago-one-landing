@@ -1,0 +1,35 @@
+.stores {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  width: 100%;
+}
+
+/* 175 × 52 at most; shrinks so two always fit side by side on a phone */
+.badge {
+  display: block;
+  flex: 0 1 175px;
+  min-width: 0;
+  border-radius: 9px;
+  transition: transform 150ms ease;
+}
+
+.badge:hover {
+  transform: translateY(-2px);
+}
+
+.badge:active {
+  scale: 0.97;
+}
+
+.badge:focus-visible {
+  outline: none;
+  box-shadow: var(--focus-default);
+}
+
+.image {
+  display: block;
+  width: 100%;
+  height: auto;
+}

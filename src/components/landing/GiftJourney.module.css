@@ -1,0 +1,429 @@
+/* App screens inside PhoneFrame; lengths in em of the 393 × 852 screen */
+.journey {
+  --p: var(--phone-unit, 1px);
+  position: absolute;
+  inset: 0;
+}
+
+/* ── Screens: pushed from the left, like the app's RTL navigation ── */
+.screen {
+  position: absolute;
+  inset: 0;
+  overflow: hidden;
+  opacity: 0;
+  translate: -14% 0;
+  transition:
+    opacity 420ms ease,
+    translate 560ms cubic-bezier(0.2, 0.8, 0.2, 1);
+}
+
+.past {
+  translate: 14% 0;
+}
+
+.active {
+  z-index: 1;
+  opacity: 1;
+  translate: 0 0;
+}
+
+.fill {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  max-width: none;
+}
+
+/* ── 1 · Sign-up ── */
+.number {
+  position: absolute;
+  /* This element sets its own font size, so its lengths come from --p rather than em */
+  top: calc(219 * var(--p));
+  right: calc(44 * var(--p));
+  display: flex;
+  align-items: center;
+  gap: 0.1em;
+  translate: 0 -50%;
+  font: 600 calc(22 * var(--p)) / 1 var(--font-num);
+  letter-spacing: 0.02em;
+  color: var(--neutral-900);
+}
+
+.caret {
+  width: 0.09em;
+  height: 1.1em;
+  background: var(--action-primary);
+  animation: blink 1s steps(1) infinite;
+}
+
+@keyframes blink {
+  50% {
+    opacity: 0;
+  }
+}
+
+.keyFlash {
+  position: absolute;
+  width: 110em;
+  height: 56em;
+  border-radius: 14em;
+  translate: -50% -50%;
+  background: var(--blue-200);
+  opacity: 0;
+  animation: keyFlash 200ms ease-out;
+}
+
+@keyframes keyFlash {
+  from {
+    opacity: 0.9;
+  }
+}
+
+/* ── 2 · OTP ── */
+.otpDigit {
+  position: absolute;
+  top: calc(295 * var(--p));
+  translate: -50% -50%;
+  font: 700 calc(30 * var(--p)) / 1 var(--font-num);
+  color: var(--neutral-900);
+}
+
+.filled {
+  animation: digitIn 220ms cubic-bezier(0.34, 1.56, 0.64, 1);
+}
+
+@keyframes digitIn {
+  from {
+    opacity: 0;
+    scale: 0.4;
+  }
+}
+
+.otpFocus {
+  position: absolute;
+  top: 295em;
+  width: 77em;
+  height: 76em;
+  border: 2.5em solid var(--action-primary);
+  border-radius: 20em;
+  translate: -50% -50%;
+  box-shadow: 0 0 0 4em var(--blue-100);
+  transition: left 200ms ease-out;
+}
+
+.notification {
+  position: absolute;
+  z-index: 2;
+  top: calc(50 * var(--p));
+  left: calc(12 * var(--p));
+  right: calc(12 * var(--p));
+  display: flex;
+  align-items: center;
+  gap: calc(10 * var(--p));
+  padding: calc(12 * var(--p)) calc(14 * var(--p));
+  border-radius: calc(22 * var(--p));
+  background: var(--c-white);
+  box-shadow: 0 calc(10 * var(--p)) calc(30 * var(--p)) var(--alpha-black-20);
+  font-family: var(--font-ar);
+  font-size: calc(13 * var(--p));
+  line-height: 1.4;
+  color: var(--neutral-900);
+  animation: notify 1700ms cubic-bezier(0.2, 0.8, 0.2, 1) 60ms both;
+}
+
+/* Lengths below are relative to the notification's text size */
+.notificationIcon {
+  display: grid;
+  flex: none;
+  place-items: center;
+  width: 2.6em;
+  height: 2.6em;
+  border-radius: 0.7em;
+  background: var(--green-500);
+  color: var(--c-white);
+}
+
+.notificationIcon svg {
+  width: 1.5em;
+  height: 1.5em;
+}
+
+.notificationText {
+  display: flex;
+  flex-direction: column;
+}
+
+.notificationTitle {
+  display: flex;
+  justify-content: space-between;
+  font-weight: 700;
+}
+
+.notificationTime {
+  font-weight: 400;
+  color: var(--neutral-500);
+}
+
+@keyframes notify {
+  0% {
+    opacity: 0;
+    translate: 0 -120%;
+  }
+  14%,
+  80% {
+    opacity: 1;
+    translate: 0 0;
+  }
+  100% {
+    opacity: 0;
+    translate: 0 -120%;
+  }
+}
+
+/* ── 3 · Home, the gift popups and membership ── */
+.member {
+  opacity: 0;
+  transition: opacity 500ms ease;
+}
+
+[data-stage="member"] .member {
+  opacity: 1;
+}
+
+/* Light sweep over «أنت الآن عضو في يلا غو ون» */
+.memberShine {
+  position: absolute;
+  top: 572em;
+  left: 0;
+  width: 393em;
+  height: 82em;
+  background: linear-gradient(100deg, var(--alpha-white-0) 30%, var(--alpha-white-62) 50%, var(--alpha-white-0) 70%);
+  background-size: 300% 100%;
+  animation: shine 1100ms ease-in-out 200ms both;
+}
+
+/* Perk badge on a services tile, straddling its top edge. Sets its own font size, so --p */
+.perkBadge {
+  position: absolute;
+  z-index: 2;
+  top: calc(354 * var(--p));
+  padding: calc(3 * var(--p)) calc(8 * var(--p));
+  border: calc(1.5 * var(--p)) solid var(--c-white);
+  border-radius: calc(20 * var(--p));
+  translate: -50% -50%;
+  background: var(--green-500);
+  box-shadow: 0 calc(3 * var(--p)) calc(8 * var(--p)) var(--alpha-black-20);
+  color: var(--c-white);
+  font: 700 calc(10.5 * var(--p)) / 1.3 var(--font-ar);
+  white-space: nowrap;
+  animation: badgePop 520ms cubic-bezier(0.34, 1.6, 0.64, 1) both;
+}
+
+@keyframes badgePop {
+  from {
+    opacity: 0;
+    scale: 0.3;
+  }
+  to {
+    opacity: 1;
+    scale: 1;
+  }
+}
+
+@keyframes shine {
+  from {
+    background-position: 100% 0;
+  }
+  to {
+    background-position: 0 0;
+  }
+}
+
+/* Pre-blurred home (home-dim.webp): backdrop-filter would leak past the rounded corners */
+.scrim {
+  opacity: 0;
+  transition: opacity 400ms ease;
+}
+
+[data-stage="gift"] .scrim,
+[data-stage="benefits"] .scrim {
+  opacity: 1;
+}
+
+.popup {
+  position: absolute;
+  left: 22em;
+  width: 349em;
+  overflow: hidden;
+  border-radius: 20em;
+  box-shadow: 0 20em 50em var(--alpha-black-32);
+  opacity: 0;
+  translate: 0 60em;
+  scale: 0.92;
+  transition:
+    opacity 300ms ease,
+    translate 600ms cubic-bezier(0.34, 1.4, 0.64, 1),
+    scale 600ms cubic-bezier(0.34, 1.4, 0.64, 1);
+}
+
+.popupGift {
+  top: 286em;
+  height: 360.5em;
+}
+
+/* Without the app's referral row (no second free month in this offer), kept centred */
+.popupBenefits {
+  top: 238em;
+  height: 454.5em;
+}
+
+/* Text over a row of popup-perks.webp (popup px ÷ 2), on the row's own fill so the old words go */
+.perkRow {
+  position: absolute;
+  left: calc(30 * var(--p));
+  right: calc(79 * var(--p));
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  gap: calc(3 * var(--p));
+  padding-right: calc(3 * var(--p));
+  background: #f5f6fd; /* sampled from the image's row */
+  font-family: var(--font-ar);
+  line-height: 1.2;
+}
+
+.perkRowTaxi {
+  top: calc(196 * var(--p));
+  height: calc(36 * var(--p));
+}
+
+.perkRowFood {
+  top: calc(280.5 * var(--p));
+  height: calc(15.5 * var(--p));
+}
+
+.perkRowGrocery {
+  top: calc(345 * var(--p));
+  height: calc(15.5 * var(--p));
+}
+
+.perkRowTitle {
+  color: var(--neutral-900);
+  font-size: calc(12.5 * var(--p));
+  font-weight: 700;
+}
+
+.perkRowBody {
+  color: var(--neutral-500);
+  font-size: calc(9 * var(--p));
+  font-weight: 500;
+}
+
+[data-stage="gift"] .popupGift,
+[data-stage="benefits"] .popupBenefits {
+  opacity: 1;
+  translate: 0 0;
+  scale: 1;
+}
+
+.popupImage {
+  display: block;
+  width: 100%;
+  height: 100%;
+  max-width: none;
+}
+
+.confetti {
+  position: absolute;
+  top: 330em;
+  left: 196em;
+}
+
+.confetti span {
+  position: absolute;
+  width: 8em;
+  height: 12em;
+  border-radius: 2em;
+  opacity: 0;
+  animation: burst 1100ms cubic-bezier(0.2, 0.8, 0.3, 1) 200ms both;
+}
+
+.confetti span:nth-child(odd) {
+  width: 8em;
+  height: 8em;
+  border-radius: 50%;
+}
+
+@keyframes burst {
+  0% {
+    opacity: 1;
+    translate: 0 0;
+    rotate: 0deg;
+  }
+  80% {
+    opacity: 1;
+  }
+  100% {
+    opacity: 0;
+    translate: var(--x) var(--y);
+    rotate: 260deg;
+  }
+}
+
+/* ── A fingertip on whatever the visitor would tap ── */
+.touch {
+  position: absolute;
+  z-index: 10;
+  width: 46em;
+  height: 46em;
+  border: 2.5em solid var(--alpha-white-85);
+  border-radius: 50%;
+  translate: -50% -50%;
+  background: var(--alpha-neutral-900-16);
+  box-shadow: 0 4em 14em var(--alpha-black-20);
+  opacity: 0;
+  pointer-events: none;
+  animation: touch 420ms ease-out both;
+}
+
+@keyframes touch {
+  0% {
+    opacity: 0;
+    scale: 1.5;
+  }
+  35% {
+    opacity: 1;
+    scale: 0.85;
+  }
+  100% {
+    opacity: 0;
+    scale: 1;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .screen,
+  .member,
+  .scrim,
+  .popup {
+    transition: none;
+  }
+
+  .caret,
+  .keyFlash,
+  .filled,
+  .notification,
+  .memberShine,
+  .perkBadge,
+  .confetti,
+  .touch {
+    animation: none;
+  }
+
+  .notification,
+  .confetti,
+  .touch {
+    display: none;
+  }
+}

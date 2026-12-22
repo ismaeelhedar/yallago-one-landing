@@ -1,0 +1,108 @@
+/*
+ * Main action, styled like the yallago.net buttons: brand blue, button radius, the arrow in
+ * a small white tile. The "light" tone is the same button for blue backgrounds.
+ */
+.cta {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 12px;
+  padding-block: 14px;
+  padding-inline: 28px 14px;
+  border-radius: var(--radius-button);
+  background: var(--action-primary);
+  color: var(--c-white);
+  font: 800 20px/1.2 var(--font-ar);
+  white-space: nowrap;
+  /* Off 0.6s → 0.9s to On → 0.2s → 0.9s back = 2.6s loop */
+  animation: glow 2.6s ease-in-out infinite;
+  /* --mx / --my: magnetic offset set from CtaButton.tsx */
+  translate: var(--mx, 0px) var(--my, 0px);
+  transition:
+    background-color 150ms ease,
+    transform 150ms ease,
+    translate 200ms ease-out,
+    scale 120ms ease-out;
+}
+
+.cta:hover {
+  background: var(--brand-primary-hover);
+  transform: translateY(-2px);
+}
+
+.cta:active {
+  scale: 0.97;
+}
+
+.cta:focus-visible {
+  outline: none;
+  box-shadow: var(--focus-default);
+}
+
+.icon {
+  display: grid;
+  place-items: center;
+  width: 30px;
+  height: 30px;
+  border-radius: 8px;
+  background: var(--c-white);
+  color: var(--action-primary);
+}
+
+.icon svg {
+  width: 18px;
+  height: 18px;
+}
+
+.light {
+  background: var(--c-white);
+  color: var(--action-primary);
+}
+
+.light:hover {
+  background: var(--blue-50);
+}
+
+.light .icon {
+  background: var(--action-primary);
+  color: var(--c-white);
+}
+
+@keyframes glow {
+  0%,
+  23% {
+    box-shadow: 0 0 0 0 rgb(0 91 170 / 0);
+  }
+  58%,
+  65% {
+    box-shadow: 0 8px 28px 2px rgb(0 91 170 / 0.35);
+  }
+  100% {
+    box-shadow: 0 0 0 0 rgb(0 91 170 / 0);
+  }
+}
+
+@media (max-width: 1023px) {
+  .cta {
+    gap: 10px;
+    padding-block: 11px;
+    padding-inline: 20px 11px;
+    font-size: 16px;
+  }
+
+  .icon {
+    width: 26px;
+    height: 26px;
+  }
+
+  .icon svg {
+    width: 16px;
+    height: 16px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .cta {
+    animation: none;
+  }
+}

@@ -1,0 +1,458 @@
+.savings {
+  background: var(--neutral-50);
+}
+
+.row {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: var(--layout-grid-gutter-desktop);
+}
+
+/* Bento card · ديسكتوب — Default ⇄ Hover (300ms in, 400ms out) */
+.bento {
+  display: flex;
+  flex-direction: column;
+  gap: 24px;
+  padding: var(--space-40);
+  border: 1px solid transparent;
+  border-radius: var(--radius-2xl);
+  overflow: hidden;
+  transition:
+    border-color 400ms ease-out,
+    box-shadow 400ms ease-out;
+}
+
+.bento:hover {
+  transition-duration: 300ms;
+}
+
+.light {
+  border-color: var(--border-default);
+  background: var(--surface-page);
+}
+
+.light:hover {
+  border-color: var(--brand-border);
+  box-shadow:
+    0 4px 10px 0 rgb(11 27 43 / 0.06),
+    0 16px 40px -8px rgb(11 27 43 / 0.1);
+}
+
+/* Brand blue with the footer's constellation, the site's own "dark" surface */
+.dark {
+  background: url("/landing/footer/network.svg") center / cover no-repeat, var(--brand-primary);
+}
+
+.dark:hover {
+  border-color: var(--alpha-white-28);
+  box-shadow: 0 16px 36px -10px rgb(0 91 170 / 0.5);
+}
+
+.title {
+  font: var(--text-ar-desktop-display-l);
+  letter-spacing: -0.25px;
+  color: var(--text-primary);
+}
+
+/*
+ * Display/L (48/64), sized to the card's inner width (50vw − 172px): 48px at the 548px
+ * card of the 1440 frame, shrinking with it so «ترى توفيرك في كل إيصال.» stays on one line.
+ */
+@media (min-width: 1024px) {
+  .title {
+    font-size: clamp(28px, calc((50vw - 172px) * 0.0876), 48px);
+    line-height: 1.3333;
+    white-space: nowrap;
+  }
+}
+
+.dark .title {
+  color: var(--c-white);
+}
+
+/* The section pill, inverted for the blue card */
+.eyebrowGold {
+  background: var(--alpha-white-16);
+  color: var(--c-white);
+}
+
+.lead {
+  font: var(--text-ar-desktop-body-l);
+  color: var(--text-secondary);
+}
+
+/* ── Promises panel (dark card) ─────────────────── */
+/* Fills the card (it stretches to the receipt card's height) and pins the price to the bottom */
+.panel {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+}
+
+.promise {
+  display: flex;
+  align-items: flex-start;
+  gap: 16px;
+}
+
+.iconTile {
+  flex: none;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 40px;
+  height: 40px;
+  border-radius: var(--radius-md);
+  background: var(--alpha-white-16);
+}
+
+.promiseText {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+
+.promiseTitle {
+  font: var(--text-ar-title-m);
+  color: var(--c-white);
+}
+
+.promiseBody,
+.priceLabel {
+  font: var(--text-ar-desktop-body-m);
+  color: var(--alpha-white-85);
+}
+
+.priceNote {
+  margin-top: -8px;
+  font: var(--text-ar-label-m);
+  color: var(--yellow-200);
+}
+
+.divider {
+  margin-top: auto;
+  height: 1px;
+  background: var(--alpha-white-28);
+}
+
+/* Press feedback */
+.bento {
+  transition-property: border-color, box-shadow, scale;
+}
+
+.bento:active {
+  scale: 0.99;
+  transition-duration: 120ms;
+}
+
+.price {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  white-space: nowrap;
+}
+
+.amount {
+  display: flex;
+  align-items: baseline;
+  gap: 4px;
+}
+
+.amountValue {
+  font: var(--text-number-desktop-xl);
+  color: var(--c-white);
+}
+
+.amountCurrency {
+  font: 700 18px/28px var(--font-ar);
+}
+
+/* ── Receipt (light card) ───────────────────────── */
+.visual {
+  display: flex;
+  justify-content: center;
+  padding-top: 24px;
+}
+
+/*
+ * Receipt, drawn on the 345 × 300 component. --r is one component pixel: 1.15px at full
+ * size (the 396.75 × 345 instance), shrinking with the card's inner width (50vw − 172px).
+ */
+.receipt {
+  --r: min(1.15px, calc((50vw - 172px) / 345));
+  --loop: 5.6s;
+  position: relative;
+  width: calc(345 * var(--r));
+  height: calc(300 * var(--r));
+  direction: ltr;
+}
+
+.paper {
+  position: absolute;
+  top: calc(22 * var(--r));
+  left: 0;
+  width: calc(345 * var(--r));
+  height: calc(256 * var(--r));
+  overflow: hidden;
+  border-radius: calc(24 * var(--r));
+  background: var(--c-white);
+  box-shadow: 0 calc(20 * var(--r)) calc(40 * var(--r)) 0 rgb(10 20 46 / 0.1);
+  color: #0d121c;
+  white-space: nowrap;
+}
+
+/* Positions are physical (left/right); the lines themselves read right-to-left like Figma's dir=auto */
+.paper > * {
+  position: absolute;
+  margin: 0;
+  direction: rtl;
+  line-height: 1.4;
+  font-family: var(--font-ar);
+}
+
+.receiptTitle {
+  top: calc(24 * var(--r));
+  right: calc(24 * var(--r));
+  font-size: calc(13 * var(--r));
+  font-weight: 700;
+  color: #737a8a;
+}
+
+.rule {
+  left: calc(24 * var(--r));
+  width: calc(297 * var(--r));
+  height: 1px;
+  background: #e8ebf0;
+}
+
+.ruleTop {
+  top: calc(56 * var(--r));
+}
+
+.ruleBottom {
+  top: calc(152 * var(--r));
+}
+
+.line {
+  font-size: calc(16 * var(--r));
+  font-weight: 500;
+}
+
+.fareLabel {
+  top: calc(74 * var(--r));
+  right: calc(24 * var(--r));
+}
+
+.fareValue {
+  top: calc(74 * var(--r));
+  left: calc(24 * var(--r));
+  font-weight: 700;
+}
+
+.discLabel,
+.discValue {
+  color: #005098;
+  font-weight: 700;
+  animation: disc var(--loop) infinite;
+}
+
+.discLabel {
+  right: calc(24 * var(--r));
+}
+
+.discValue {
+  left: calc(24 * var(--r));
+  font-weight: 800;
+}
+
+.totalLabel {
+  top: calc(172 * var(--r));
+  right: calc(24 * var(--r));
+  font-size: calc(18 * var(--r));
+  font-weight: 800;
+}
+
+.oldTotal {
+  left: calc(24 * var(--r));
+  font-weight: 700;
+  animation: oldTotal var(--loop) infinite;
+}
+
+.newTotal {
+  left: calc(24 * var(--r));
+  font-size: calc(30 * var(--r));
+  font-weight: 800;
+  line-height: 1.1;
+  color: #005098;
+  animation: newTotal var(--loop) infinite;
+}
+
+.stamp {
+  position: absolute;
+  left: calc(201 * var(--r));
+  top: calc(-14.22 * var(--r));
+  width: calc(139.12 * var(--r));
+  height: calc(51.01 * var(--r));
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  animation: stamp var(--loop) infinite;
+}
+
+.stamp span {
+  direction: rtl;
+  padding: calc(9 * var(--r)) calc(16 * var(--r));
+  border-radius: calc(22 * var(--r));
+  background: linear-gradient(118deg, #ffedb0 0%, #ffcf5c 42%, #f2b237 100%);
+  box-shadow: 0 calc(8 * var(--r)) calc(20 * var(--r)) 0 rgb(255 178 26 / 0.35);
+  color: #050b17;
+  font: 800 calc(16 * var(--r)) / 1.2 var(--font-ar);
+  white-space: nowrap;
+}
+
+/*
+ * Timeline (5.6s): Stage 0 holds 1s → 0.6s to Stage 1 → holds 0.5s →
+ * 0.5s to Stage 2 → holds 2.6s → 0.4s dissolve back to Stage 0.
+ *   1.0s = 17.9%   1.6s = 28.6%   2.1s = 37.5%   2.6s = 46.4%   5.2s = 92.9%
+ */
+@keyframes disc {
+  0%,
+  17.9% {
+    top: calc(96 * var(--r));
+    opacity: 0;
+    animation-timing-function: ease-in-out;
+  }
+  28.6%,
+  92.9% {
+    top: calc(110 * var(--r));
+    opacity: 1;
+  }
+  100% {
+    top: calc(110 * var(--r));
+    opacity: 0;
+  }
+}
+
+@keyframes oldTotal {
+  0%,
+  17.9% {
+    top: calc(172 * var(--r));
+    font-size: calc(18 * var(--r));
+    color: #0d121c;
+    opacity: 1;
+    text-decoration: none;
+    animation-timing-function: ease-in-out;
+  }
+  28.6%,
+  92.9% {
+    top: calc(206 * var(--r));
+    font-size: calc(14 * var(--r));
+    color: #737a8a;
+    opacity: 0.7;
+    text-decoration: line-through;
+  }
+  100% {
+    top: calc(172 * var(--r));
+    font-size: calc(18 * var(--r));
+    color: #0d121c;
+    opacity: 1;
+    text-decoration: none;
+  }
+}
+
+@keyframes newTotal {
+  0%,
+  17.9% {
+    top: calc(150 * var(--r));
+    opacity: 0;
+    animation-timing-function: ease-in-out;
+  }
+  28.6%,
+  92.9% {
+    top: calc(166 * var(--r));
+    opacity: 1;
+  }
+  100% {
+    top: calc(166 * var(--r));
+    opacity: 0;
+  }
+}
+
+@keyframes stamp {
+  0%,
+  17.9% {
+    opacity: 0;
+    transform: translate(calc(-18 * var(--r)), calc(-10 * var(--r))) scale(1.6) rotate(6deg);
+    animation-timing-function: ease-in-out;
+  }
+  28.6%,
+  37.5% {
+    opacity: 0;
+    transform: translate(calc(-18 * var(--r)), calc(-10 * var(--r))) scale(1.6) rotate(6deg);
+    animation-timing-function: ease-in-out;
+  }
+  46.4%,
+  92.9% {
+    opacity: 1;
+    transform: rotate(-6deg);
+  }
+  100% {
+    opacity: 0;
+    transform: rotate(-6deg);
+  }
+}
+
+/* 393 mobile frame (savings · bento): 48/16 padding, cards stacked 16 apart */
+@media (max-width: 1023px) {
+  .savings {
+    padding-inline: max(16px, calc((100% - 592px) / 2));
+  }
+
+  .row {
+    grid-template-columns: 1fr;
+    gap: 16px;
+  }
+
+  .bento {
+    gap: 12px;
+    padding: 24px;
+  }
+
+  .title {
+    font: var(--text-ar-display-l);
+  }
+
+  .lead {
+    font: var(--text-ar-body-l);
+  }
+
+  .visual {
+    padding: 24px 0 16px;
+  }
+
+  .panel {
+    padding-top: 12px;
+  }
+
+  .promiseBody,
+  .priceLabel {
+    font: var(--text-ar-body-m);
+  }
+
+  /* Card inner width is the screen minus the 16px margins and 24px padding */
+  .receipt {
+    --r: min(1px, calc((100vw - 80px) / 345));
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .discLabel,
+  .discValue,
+  .oldTotal,
+  .newTotal,
+  .stamp {
+    animation-play-state: paused;
+    animation-delay: -3s;
+  }
+}

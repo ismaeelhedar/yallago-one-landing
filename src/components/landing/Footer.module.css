@@ -1,0 +1,126 @@
+/* The yallago.net footer: brand blue, rounded top, a faint constellation behind */
+.footer {
+  display: flex;
+  flex-direction: column;
+  gap: 40px;
+  padding: 64px max(var(--layout-grid-margin-desktop), calc((100% - var(--content-max-width-desktop)) / 2))
+    calc(32px + env(safe-area-inset-bottom));
+  border-radius: 40px 40px 0 0;
+  background: url("/landing/footer/network.svg") center / cover no-repeat, var(--brand-primary);
+  color: var(--c-white);
+}
+
+.top {
+  display: grid;
+  grid-template-columns: 1.4fr repeat(3, 1fr) 1.4fr;
+  gap: 32px;
+}
+
+.brand,
+.column,
+.download {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 14px;
+}
+
+.tagline {
+  max-width: 280px;
+  font: var(--text-ar-desktop-body-m);
+  color: var(--alpha-white-85);
+}
+
+.columnTitle {
+  font: var(--text-ar-title-m);
+  color: var(--c-white);
+}
+
+.column a {
+  font: var(--text-ar-desktop-body-m);
+  color: var(--alpha-white-85);
+  transition: color 150ms ease;
+}
+
+.column a:hover {
+  color: var(--c-white);
+  text-decoration: underline;
+  text-underline-offset: 4px;
+}
+
+.download > :last-child {
+  justify-content: flex-start;
+}
+
+.bottom {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 24px;
+  padding-top: 24px;
+  border-top: 1px solid var(--alpha-white-16);
+}
+
+.copy {
+  font: var(--text-ar-desktop-body-s);
+  color: var(--alpha-white-85);
+}
+
+.social {
+  display: flex;
+  gap: 10px;
+}
+
+.social a {
+  display: grid;
+  place-items: center;
+  width: 36px;
+  height: 36px;
+  border-radius: 50%;
+  background: var(--alpha-white-16);
+  color: var(--c-white);
+  transition: background-color 150ms ease;
+}
+
+.social a:hover {
+  background: var(--alpha-white-28);
+}
+
+.social a:focus-visible,
+.column a:focus-visible {
+  outline: none;
+  box-shadow: var(--focus-default);
+}
+
+.social svg {
+  width: 16px;
+  height: 16px;
+}
+
+/* 393 mobile frame: everything in one column, like the site */
+@media (max-width: 1023px) {
+  .footer {
+    gap: 32px;
+    padding: 48px 24px calc(40px + env(safe-area-inset-bottom));
+    border-radius: 28px 28px 0 0;
+  }
+
+  .top {
+    grid-template-columns: 1fr;
+    gap: 32px;
+  }
+
+  .tagline,
+  .column a {
+    font: var(--text-ar-body-m);
+  }
+
+  .bottom {
+    flex-direction: column-reverse;
+    align-items: flex-start;
+  }
+
+  .copy {
+    font: var(--text-ar-body-s);
+  }
+}

@@ -1,0 +1,87 @@
+.root {
+  position: relative;
+  display: flex;
+}
+
+.chevron {
+  width: 16px;
+  height: 16px;
+  margin-inline-start: 6px;
+  vertical-align: -3px;
+  transition: rotate 200ms ease;
+}
+
+[aria-expanded="true"] .chevron {
+  rotate: 180deg;
+}
+
+/* Hangs from the button's left edge (the page's end side in RTL) */
+.panel {
+  position: absolute;
+  top: calc(100% + 14px);
+  left: -8px;
+  z-index: 10;
+  width: 214px;
+  padding: 16px;
+  border: 1px solid var(--border-subtle);
+  border-radius: var(--radius-lg);
+  background: var(--surface-card);
+  box-shadow: var(--shadow-xl);
+  text-align: start;
+  animation: drop 180ms cubic-bezier(0.2, 0.8, 0.2, 1);
+}
+
+.panel[hidden] {
+  display: none;
+}
+
+.title {
+  color: var(--text-primary);
+  font: var(--text-ar-label-l);
+}
+
+.note {
+  margin-top: 2px;
+  color: var(--text-secondary);
+  font: var(--text-ar-body-s);
+}
+
+/* The badges stacked, one per row */
+.badges {
+  flex-direction: column;
+  margin-top: 14px;
+}
+
+.badges > a {
+  flex: none;
+  width: 100%;
+}
+
+/* «أو صوّر الرمز»: a divider line, then the code centred under the badges */
+.qrBlock {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 10px;
+  margin-top: 14px;
+  padding-top: 14px;
+  border-top: 1px solid var(--border-subtle);
+}
+
+.or {
+  color: var(--text-secondary);
+  font: var(--text-ar-label-s);
+}
+
+@keyframes drop {
+  from {
+    opacity: 0;
+    translate: 0 -6px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .panel {
+    animation: none;
+  }
+}

@@ -1,0 +1,45 @@
+/* Marquee · ديسكتوب — row slides one group (884px) every 9s, linear */
+.marquee {
+  height: 64px;
+  overflow: hidden;
+  /* Light-blue band, like the stats strip under the site's hero */
+  border-block: 1px solid var(--blue-100);
+  background: var(--blue-50);
+  display: flex;
+  align-items: center;
+}
+
+.track {
+  display: flex;
+  flex: none;
+  animation: slide 9s linear infinite;
+}
+
+.group,
+.item {
+  display: flex;
+  align-items: center;
+  gap: 22px;
+}
+
+.group {
+  padding-inline-end: 22px;
+}
+
+.item {
+  color: var(--blue-800);
+  font: 800 20px/1.2 var(--font-ar);
+  white-space: nowrap;
+}
+
+@keyframes slide {
+  to {
+    transform: translateX(calc(100% / 6));
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .track {
+    animation: none;
+  }
+}

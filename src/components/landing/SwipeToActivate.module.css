@@ -1,0 +1,148 @@
+/* Swipe · 345 × 64 — State=Idle / Hint / Done */
+.swipe {
+  --p: 0; /* drag progress 0…1 */
+  position: relative;
+  width: 100%;
+  max-width: 345px;
+  height: 64px;
+  overflow: hidden;
+  border: 1px solid rgb(255 255 255 / 0.25);
+  border-radius: 32px;
+  background: rgb(255 255 255 / 0.1);
+  user-select: none;
+  touch-action: pan-y;
+}
+
+.swipe:focus-visible {
+  outline: none;
+  box-shadow: var(--focus-default);
+}
+
+/* Gold fill grows from the thumb's start (right) as it is dragged */
+.fill {
+  position: absolute;
+  inset: 0 0 0 auto;
+  width: calc(62px + var(--p) * (100% - 62px));
+  border-radius: 32px;
+  background: linear-gradient(128deg, #ffedb0 0%, #ffcf5c 42%, #f2b237 100%);
+  opacity: calc(var(--p) * 1.4);
+}
+
+.label {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding-right: 52px;
+  color: var(--c-white);
+  font: 800 16px/normal var(--font-ar);
+  white-space: nowrap;
+  opacity: calc(1 - var(--p) * 1.2);
+}
+
+.thumb {
+  position: absolute;
+  top: 5px;
+  right: 5px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 52px;
+  height: 52px;
+  border-radius: 26px;
+  background: linear-gradient(98deg, #ffedb0 0%, #ffcf5c 42%, #f2b237 100%);
+  box-shadow: 0 0 18px 0 rgb(255 191 51 / 0.45);
+  cursor: grab;
+  touch-action: none;
+  /* Travels the track's inner width minus the thumb and both 5px insets */
+  translate: calc(var(--p) * (62px - 100cqw)) 0;
+}
+
+.swipe {
+  container-type: inline-size;
+}
+
+/* Idle 1.2s → Hint (thumb nudges 22px, label dims) 0.5s → back 0.5s */
+.idle .thumb {
+  animation: hintThumb 2.25s ease-in-out infinite;
+}
+
+.idle .label {
+  animation: hintLabel 2.25s ease-in-out infinite;
+}
+
+@keyframes hintThumb {
+  0%,
+  53% {
+    translate: 0 0;
+  }
+  75%,
+  78% {
+    translate: -22px 0;
+  }
+  100% {
+    translate: 0 0;
+  }
+}
+
+@keyframes hintLabel {
+  0%,
+  53% {
+    opacity: 1;
+  }
+  75%,
+  78% {
+    opacity: 0.65;
+  }
+  100% {
+    opacity: 1;
+  }
+}
+
+.dragging .thumb {
+  cursor: grabbing;
+}
+
+/* Released short of the end: spring back (smart animate, 0.45s) */
+.idle .thumb,
+.idle .fill,
+.idle .label {
+  transition:
+    translate 450ms ease-out,
+    width 450ms ease-out,
+    opacity 450ms ease-out;
+}
+
+.done .fill,
+.done .thumb {
+  transition:
+    translate 450ms ease-out,
+    width 450ms ease-out,
+    opacity 450ms ease-out,
+    background 450ms ease-out;
+}
+
+.done .fill {
+  width: 100%;
+  opacity: 1;
+}
+
+.done .label {
+  padding: 0 0 0 52px;
+  color: #051226;
+  opacity: 1;
+}
+
+.done .thumb {
+  background: #051226;
+  box-shadow: none;
+  cursor: default;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .idle .thumb,
+  .idle .label {
+    animation: none;
+  }
+}

@@ -1,0 +1,94 @@
+/*
+ * Shared section frame: 64px block padding, 80px grid margin, 1280 content.
+ * --u is "1px of the 1440 frame" (1px from 1440 up, shrinking below) for display sizes.
+ */
+.section {
+  --u: min(1px, calc(100vw / 1440));
+  /* Extra bottom room for the next section's sheet, which overlaps by --sheet-r */
+  padding: var(--space-64) max(var(--layout-grid-margin-desktop), calc((100% - var(--content-max-width-desktop)) / 2))
+    calc(var(--space-64) + var(--sheet-r));
+}
+
+/*
+ * Sections after the benefits are stacked "sheets": rounded top corners sliding over the
+ * previous section, so light and dark sections meet softly instead of on a hard line.
+ * Not in the Figma frames.
+ */
+.sheet {
+  position: relative;
+  margin-top: calc(-1 * var(--sheet-r));
+  border-radius: var(--sheet-r) var(--sheet-r) 0 0;
+}
+
+.header {
+  display: flex;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: var(--space-40);
+}
+
+.titleBlock {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.titleBlock {
+  align-items: flex-start;
+}
+
+/* Light-blue pill above the title, the way yallago.net labels its sections */
+.eyebrow {
+  width: fit-content;
+  padding: 6px 14px;
+  border-radius: var(--radius-chip);
+  background: var(--blue-100);
+  color: var(--blue-800);
+  font: var(--text-ar-label-m);
+}
+
+/* Display/XL (56/72) scaled with the frame, one line like the design */
+.title {
+  font: var(--text-ar-desktop-display-xl);
+  font-size: calc(56 * var(--u));
+  line-height: calc(72 * var(--u));
+  letter-spacing: -0.5px;
+  color: var(--text-primary);
+  white-space: nowrap;
+}
+
+.lead {
+  flex: 0 1 440px;
+  min-width: 0;
+  font: var(--text-ar-desktop-body-l);
+  color: var(--text-secondary);
+}
+
+/* Light grey band, alternating with white like the site's sections */
+.muted {
+  background: var(--neutral-50);
+}
+
+/* 393 mobile frame: 48/24 padding, Label/M eyebrow, Display/L title, Body/L lead, 12px rhythm */
+@media (max-width: 1023px) {
+  .section {
+    padding: 48px max(24px, calc((100% - 592px) / 2)) calc(48px + var(--sheet-r));
+  }
+
+  .header {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 12px;
+  }
+
+  .title {
+    font: var(--text-ar-display-l);
+    letter-spacing: -0.25px;
+    white-space: normal;
+  }
+
+  .lead {
+    flex-basis: auto;
+    font: var(--text-ar-body-l);
+  }
+}

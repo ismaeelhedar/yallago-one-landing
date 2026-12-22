@@ -1,0 +1,42 @@
+.lockup {
+  --h: 36.4px;
+  direction: ltr;
+  display: inline-flex;
+  align-items: center;
+  gap: calc(var(--h) * 0.381);
+}
+
+.sm {
+  --h: 26px;
+}
+
+.xs {
+  --h: 21px;
+}
+
+.yallago {
+  width: calc(var(--h) * 2.5095);
+  height: var(--h);
+  object-fit: contain;
+}
+
+.divider {
+  width: calc(var(--h) * 0.0476);
+  height: calc(var(--h) * 0.7619);
+  background: var(--c-white);
+}
+
+.mark {
+  width: calc(var(--h) * 2);
+  height: var(--h);
+}
+
+/* Light tone: the site's own logo (wordmark + swoosh) a little taller than the wordmark alone */
+.siteLogo {
+  width: calc(var(--h) * 1.5 * 2.375);
+  height: calc(var(--h) * 1.5);
+}
+
+.light .divider {
+  background: var(--border-default);
+}

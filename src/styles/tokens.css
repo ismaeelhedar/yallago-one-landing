@@ -1,0 +1,1917 @@
+/* Yalla Design UI — generated from tokens.json */
+:root, [data-theme="yallago-light"] {
+  --text-primary: #0b1b2b; /* Main text. Light neutral/900 · Dark dark/text-primary. */
+  --text-secondary: #4f5969; /* Secondary text. Light neutral/600 · Dark dark/text-secondary. */
+  --text-tertiary: #646f81; /* Hints and placeholders. Light neutral/500 · Dark dark/text-tertiary. */
+  --text-disabled: #9aa5b4; /* Disabled text. Light neutral/400 · Dark neutral/600. */
+  --text-inverse: #ffffff; /* Text on inverse surfaces. Light white · Dark neutral/900. */
+  --text-on-color: #ffffff; /* Text on brand, error and success fills. Light white · Dark white. */
+  --text-on-color-secondary: #ffffffd9; /* Secondary text on colored fills. Light alpha/white-85 · Dark alpha/white-85. */
+  --text-on-warning: #040a12; /* Text on orange and yellow fills. Light neutral/950 · Dark neutral/950. */
+  --text-brand: #005baa; /* Brand text. Light brand/text · Dark brand/text-on-dark. */
+  --text-link: #005baa; /* Links. Light brand/text · Dark brand/text-on-dark. */
+  --text-link-hover: #00437f; /* Web only. Light brand/text-hover · Dark brand/text-on-dark-hover. */
+  --text-success: #086633; /* Success text. Light green/700 · Dark dark/green-text. */
+  --text-warning: #904900; /* Warning text. Light orange/700 · Dark orange/300. */
+  --text-error: #bf1f29; /* Error text. Light red/600 · Dark dark/red-text. */
+  --text-highlight: #8a5a00; /* Ratings and offers. Light yellow/700 · Dark dark/yellow-text. */
+  --text-highlight-strong: #f5b000; /* Gold text on a brand or dark fill, like the discount ribbon label. */
+  --text-promo: #6334e3; /* Promo text. Light violet/600 · Dark dark/violet-text. */
+  --icon-primary: #0b1b2b; /* Default icons. Light neutral/900 · Dark dark/icon-primary. */
+  --icon-secondary: #646f81; /* Secondary icons. Light neutral/500 · Dark neutral/400. */
+  --icon-disabled: #c5cdd8; /* Disabled icons. Light neutral/300 · Dark dark/border-strong. */
+  --icon-on-color: #ffffff; /* Icons on brand, error and success fills. Light white · Dark white. */
+  --icon-inverse: #ffffff; /* Icon on an inverse surface: dark in Light, light in Dark. */
+  --icon-on-warning: #040a12; /* Icon on a warning fill. */
+  --icon-brand: #005baa; /* Brand icons. Light brand/identity · Dark brand/identity-on-dark. */
+  --icon-brand-hover: #00437f; /* Brand icon on hover, next to a link. */
+  --icon-success: #0b8441; /* Light green/600 · Dark dark/green-text. */
+  --icon-warning: #b46100; /* Light orange/600 · Dark orange/400. */
+  --icon-error: #bf1f29; /* Light red/600 · Dark dark/red-text. */
+  --icon-rating: #f5b000; /* Rating stars. Light yellow/400 · Dark yellow/300. */
+  --icon-highlight: #8a5a00; /* Icon in the highlight tone. */
+  --icon-promo: #6334e3; /* Light violet/600 · Dark dark/violet-text. */
+  --surface-page: #ffffff; /* Screen background. Light white (changed in Figma from neutral/50, so screens use the page token and not the card one) · Dark dark/canvas, still darker than the cards. Boxes that need a grey use surface/sunken. */
+  --surface-card: #ffffff; /* Cards and lists. Light white · Dark dark/surface. */
+  --surface-raised: #ffffff; /* Sheets, dialogs and menus. Light white · Dark dark/surface-sunken. */
+  --surface-sunken: #ebeff4; /* Inputs and wells. Light neutral/100 · Dark dark/surface-sunken. */
+  --surface-hover: #f4f6f9; /* Web only. Light neutral/50 · Dark dark/surface-sunken. */
+  --surface-pressed: #ebeff4; /* Pressed state. Light neutral/100 · Dark dark/border-subtle. */
+  --surface-selected: #ebf4fc; /* Selected rows and items. Light brand/subtle · Dark brand/subtle-on-dark. */
+  --surface-disabled: #ebeff4; /* Light neutral/100 · Dark dark/surface-sunken. */
+  --surface-inverse: #0b1b2b; /* Light neutral/900 · Dark dark/inverse. */
+  --surface-brand: #005baa; /* Brand fills. Light brand/primary · Dark brand/primary-on-dark. */
+  --surface-brand-subtle: #ebf4fc; /* Tinted brand backgrounds. Light brand/subtle · Dark brand/subtle-on-dark. */
+  --surface-success-subtle: #ebfaf1; /* Light green/50 · Dark dark/green-subtle. */
+  --surface-warning-subtle: #fff5ec; /* Light orange/50 · Dark dark/orange-subtle. */
+  --surface-error-subtle: #fcebea; /* Light red/50 · Dark dark/red-subtle. */
+  --surface-highlight-subtle: #fff8e6; /* Light yellow/50 · Dark dark/yellow-subtle. */
+  --surface-promo-subtle: #f3f0ff; /* Light violet/50 · Dark dark/violet-subtle. */
+  --surface-skeleton: #ebeff4; /* Loading placeholders. Light neutral/100 · Dark dark/surface-sunken. */
+  --surface-skeleton-shimmer: #ffffff9e; /* Shimmer band over loading placeholders. Light alpha/white-62 · Dark alpha/white-16. */
+  --surface-glass: #ffffff9e; /* See-through fill for glass. Pair with Blur/md. Light alpha/white-62 · Dark alpha/black-48. */
+  --surface-heat-1-subtle: #fbe0ca; /* Soft background for heat level 1, like the surge badge on the pricing layer. */
+  --surface-heat-2-subtle: #feeee9; /* Soft background for heat level 2. */
+  --surface-heat-3-subtle: #feddd3; /* Soft background for heat level 3. */
+  --surface-heat-4-subtle: #fed6d2; /* Soft background for heat level 4. */
+  --border-default: #dde3ea; /* Default borders and dividers. Light neutral/200 · Dark dark/border. */
+  --border-subtle: #ebeff4; /* Light neutral/100 · Dark dark/border-subtle. */
+  --border-strong: #c5cdd8; /* Light neutral/300 · Dark dark/border-strong. */
+  --border-disabled: #dde3ea; /* Light neutral/200 · Dark dark/border-subtle. */
+  --border-brand: #c4daef; /* Light brand/border · Dark brand/border-on-dark. */
+  --border-brand-strong: #005baa; /* Brand lines that are not a selection: a coupon code outline, a cut line, a reached step line. */
+  --border-selected: #005baa; /* Outline of a selected item, and lines up to the current step. */
+  --border-focus: #005baa; /* Keyboard focus and active inputs. Light brand/primary · Dark brand/text-on-dark. */
+  --border-success: #0b8441; /* Light green/600 · Dark green/400. */
+  --border-warning: #d97b00; /* Light orange/500 · Dark orange/400. */
+  --border-error: #bf1f29; /* Light red/600 · Dark dark/red-border. */
+  --border-glass: #ffffff9e; /* Edge of glass panels. Light alpha/white-62 · Dark alpha/white-16. */
+  --border-surface: #ffffff; /* A ring in the card color that cuts an element out of what sits behind it, like the ring around an avatar. */
+  --action-primary: #005baa; /* Main buttons. Light brand/primary · Dark brand/primary-on-dark. */
+  --action-primary-hover: #005098; /* Web only. Light brand/primary-hover · Dark brand/primary-on-dark-hover. */
+  --action-primary-pressed: #00437f; /* Light brand/primary-pressed · Dark brand/primary-pressed. */
+  --action-secondary: #ebf4fc; /* Tonal buttons. Light brand/subtle · Dark brand/subtle-on-dark. */
+  --action-secondary-hover: #d4e7f8; /* Web only. Light brand/subtle-hover · Dark brand/subtle-on-dark-hover. */
+  --action-neutral: #ebeff4; /* Gray buttons. Light neutral/100 · Dark dark/surface-sunken. */
+  --action-neutral-hover: #dde3ea; /* Web only. Light neutral/200 · Dark dark/border-subtle. */
+  --action-disabled: #dde3ea; /* Light neutral/200 · Dark dark/surface-sunken. */
+  --action-destructive: #bf1f29; /* Destructive buttons. Light red/600 · Dark red/600. */
+  --action-destructive-hover: #96161f; /* Web only. Light red/700 · Dark red/700. */
+  --action-destructive-pressed: #79000d; /* Light red/800 · Dark red/800. */
+  --status-success: #0b8441; /* Badges and dots. Light green/600 · Dark green/600. */
+  --status-warning: #d97b00; /* Use text/on-warning on it. Light orange/500 · Dark orange/500. */
+  --status-error: #bf1f29; /* Light red/600 · Dark red/600. */
+  --status-info: #005baa; /* Light blue/600 · Dark blue/500. */
+  --status-highlight: #f5b000; /* Use text/on-warning on it. Light yellow/400 · Dark yellow/300. */
+  --status-promo: #6334e3; /* Light violet/600 · Dark violet/600. */
+  --status-discount: #f4511e; /* Discount stickers and deal marks. Light vermilion/500 · Dark vermilion/500. */
+  --overlay-scrim: #00000047; /* Behind sheets on mobile. Light alpha/black-28 · Dark alpha/black-64. */
+  --overlay-scrim-strong: #000000a3; /* Behind dialogs on desktop. Light alpha/black-64 · Dark alpha/black-64. */
+  --overlay-image: #0000007a; /* Text on photos. Light alpha/black-48 · Dark alpha/black-48. */
+  --overlay-hover: #00000014; /* Web only. Light alpha/black-8 · Dark alpha/white-8. */
+  --overlay-pressed: #00000033; /* Light alpha/black-20 · Dark alpha/white-16. */
+  --overlay-on-brand: #ffffff29; /* Light alpha/white-16 · Dark alpha/white-16. */
+  --partner-syriatel: #fe0000; /* Syriatel logo, badge and payment option only. Light syriatel/500 · Dark syriatel/500. */
+  --partner-syriatel-subtle: #fff1ed; /* Light syriatel/50 · Dark dark/syriatel-subtle. */
+  --shadow-soft: #0b1b2b0f; /* Close, soft layer of every shadow. Light alpha/neutral-900-6 · Dark alpha/black-32. */
+  --shadow-medium: #0b1b2b1a; /* Wide layer of md and lg, top bar. Light alpha/neutral-900-10 · Dark alpha/black-48. */
+  --shadow-strong: #0b1b2b29; /* Wide layer of xl and 2xl. Light alpha/neutral-900-16 · Dark alpha/black-64. */
+  --shadow-glow: #005baa66; /* Service glow under the main button. Light brand/glow · Dark brand/glow. */
+  --control-inactive: #c5cdd8; /* Inactive parts of a control: page dots, a switch track when off, a sheet handle. */
+  --control-on-media: #ffffff; /* Inactive control parts on a photo or video, like page dots on a glass pill. */
+  --illustration-pattern: #c4daef; /* Pattern drawings in image placeholders and illustrations. */
+  --illustration-pattern-warm: #f5caa7; /* The warm YallaGo underline under a List header in a Cream section. Light orange/200 · Dark orange/800. */
+  --focus-ring: #005baa; /* Focus ring, default. */
+  --focus-ring-error: #bf1f29; /* Focus ring on an error. */
+  --focus-ring-warning: #d97b00; /* Focus ring on a warning. */
+  --focus-ring-success: #0b8441; /* Focus ring on a success. */
+  --focus-ring-neutral: #646f81; /* Focus ring, neutral. */
+  --focus-gap: #ffffff; /* Gap between the element and its focus ring. */
+  --chart-1: #005baa; /* Chart series 1. First category or this period. */
+  --chart-2: #0e8a8a; /* Chart series 2. */
+  --chart-3: #f5b000; /* Chart series 3. */
+  --chart-4: #f4511e; /* Chart series 4. */
+  --chart-5: #7c67f0; /* Chart series 5. */
+  --chart-6: #9aa5b4; /* Chart series 6. Other, or the last period. */
+  --heat-1: #d97b00; /* Demand level 1, the lowest heat. Slowest wait time. */
+  --heat-2: #f4511e; /* Demand level 2. */
+  --heat-3: #d03d08; /* Demand level 3. */
+  --heat-4: #bf1f29; /* Demand level 4, the highest heat. Fastest wait time. */
+  --map-land: #f2f1ee; /* Base land color of the map, under every area. */
+  --map-mountain: #e9e5d9; /* Mountain area. */
+  --map-mountain-shade: #e1dccb; /* Shaded side of the mountain. */
+  --map-farmland: #e3ecd6; /* Farmland and open green land around the city. */
+  --map-city-center: #f5eed9; /* Dense city center blocks. */
+  --map-old-city: #efe3c4; /* The old city inside the walls. */
+  --map-campus: #ebe7f2; /* University campus and large institutions. */
+  --map-park: #cde7c6; /* Parks and gardens. */
+  --map-water: #a8d2f3; /* Rivers and lakes. Rivers are drawn as strokes. */
+  --map-road-minor: #d3d9e0; /* Side streets. */
+  --map-road-major: #c9d0d9; /* Main streets. */
+  --map-road-highway: #c0c9d3; /* Highways and ring roads. */
+  --map-label: #5f6672; /* Street and place names. */
+  --map-label-district: #454d5b; /* District names. */
+  --map-label-old-city: #8b6a36; /* Old city name. */
+  --map-label-mountain: #8a7650; /* Mountain name. */
+  --map-label-halo: #f2f1ee; /* Outline around map labels so they read over roads. Same as map/land. */
+  --brand-primary: #005baa; /* Buttons and active states. YallaGo! blue/600 · Grocery teal/700 · Gas cobalt/600. Brand layer: designs use the Theme tokens that read it. */
+  --brand-primary-hover: #005098; /* YallaGo! blue/700 · Grocery teal/800 · Gas cobalt/700. Brand layer: designs use the Theme tokens that read it. */
+  --brand-primary-pressed: #00437f; /* YallaGo! blue/800 · Grocery teal/900 · Gas cobalt/800. Brand layer: designs use the Theme tokens that read it. */
+  --brand-primary-on-dark: #1c70c0; /* Buttons on dark. YallaGo! dark/blue · Grocery teal/700 · Gas cobalt/600. Brand layer: designs use the Theme tokens that read it. */
+  --brand-primary-on-dark-hover: #005baa; /* YallaGo! blue/600 · Grocery teal/800 · Gas cobalt/700. Brand layer: designs use the Theme tokens that read it. */
+  --brand-identity: #005baa; /* Icons and illustrations. YallaGo! blue/600 · Grocery teal/600 · Gas cobalt/600. Brand layer: designs use the Theme tokens that read it. */
+  --brand-identity-on-dark: #74aee4; /* YallaGo! blue/400 · Grocery teal/400 · Gas cobalt/400. Brand layer: designs use the Theme tokens that read it. */
+  --brand-text: #005baa; /* Brand text and links. YallaGo! blue/600 · Grocery teal/700 · Gas cobalt/600. Brand layer: designs use the Theme tokens that read it. */
+  --brand-text-hover: #00437f; /* YallaGo! blue/800 · Grocery teal/800 · Gas cobalt/800. Brand layer: designs use the Theme tokens that read it. */
+  --brand-text-on-dark: #74aee4; /* YallaGo! blue/400 · Grocery teal/400 · Gas cobalt/400. Brand layer: designs use the Theme tokens that read it. */
+  --brand-text-on-dark-hover: #a9cef0; /* YallaGo! blue/300 · Grocery teal/300 · Gas cobalt/300. Brand layer: designs use the Theme tokens that read it. */
+  --brand-subtle: #ebf4fc; /* Tinted backgrounds. YallaGo! blue/50 · Grocery teal/50 · Gas cobalt/50. Brand layer: designs use the Theme tokens that read it. */
+  --brand-subtle-hover: #d4e7f8; /* YallaGo! blue/100 · Grocery teal/100 · Gas cobalt/100. Brand layer: designs use the Theme tokens that read it. */
+  --brand-subtle-on-dark: #24426a; /* YallaGo! dark/blue-subtle · Grocery dark/teal-subtle · Gas dark/cobalt-subtle. Brand layer: designs use the Theme tokens that read it. */
+  --brand-subtle-on-dark-hover: #1c4775; /* YallaGo! dark/blue-subtle-hover · Grocery dark/teal-subtle-hover · Gas dark/cobalt-subtle-hover. Brand layer: designs use the Theme tokens that read it. */
+  --brand-border: #c4daef; /* YallaGo! blue/200 · Grocery teal/200 · Gas cobalt/200. Brand layer: designs use the Theme tokens that read it. */
+  --brand-border-on-dark: #3f8ed6; /* YallaGo! dark/blue-border · Grocery teal/500 · Gas cobalt/500. Brand layer: designs use the Theme tokens that read it. */
+  --brand-scale-50: #ebf4fc; /* Full service palette, step 50. YallaGo! blue · Grocery teal · Gas cobalt. Brand layer: design with Theme tokens, not this. */
+  --brand-scale-100: #d4e7f8; /* Full service palette, step 100. YallaGo! blue · Grocery teal · Gas cobalt. Brand layer: design with Theme tokens, not this. */
+  --brand-scale-200: #c4daef; /* Full service palette, step 200. YallaGo! blue · Grocery teal · Gas cobalt. Brand layer: design with Theme tokens, not this. */
+  --brand-scale-300: #a9cef0; /* Full service palette, step 300. YallaGo! blue · Grocery teal · Gas cobalt. Brand layer: design with Theme tokens, not this. */
+  --brand-scale-400: #74aee4; /* Full service palette, step 400. YallaGo! blue · Grocery teal · Gas cobalt. Brand layer: design with Theme tokens, not this. */
+  --brand-scale-500: #2c74ba; /* Full service palette, step 500. YallaGo! blue · Grocery teal · Gas cobalt. Brand layer: design with Theme tokens, not this. */
+  --brand-scale-600: #005baa; /* Full service palette, step 600. YallaGo! blue · Grocery teal · Gas cobalt. Brand layer: design with Theme tokens, not this. */
+  --brand-scale-700: #005098; /* Full service palette, step 700. YallaGo! blue · Grocery teal · Gas cobalt. Brand layer: design with Theme tokens, not this. */
+  --brand-scale-800: #00437f; /* Full service palette, step 800. YallaGo! blue · Grocery teal · Gas cobalt. Brand layer: design with Theme tokens, not this. */
+  --brand-scale-900: #003565; /* Full service palette, step 900. YallaGo! blue · Grocery teal · Gas cobalt. Brand layer: design with Theme tokens, not this. */
+  --brand-scale-950: #002250; /* Full service palette, step 950. YallaGo! blue · Grocery teal · Gas cobalt. Brand layer: design with Theme tokens, not this. */
+  --brand-glow: #005baa66; /* Glow color. YallaGo! alpha/blue-40 · Grocery alpha/teal-40 · Gas alpha/cobalt-40. Brand layer: designs use the Theme tokens that read it. */
+  --alpha-black-0: #00000000; /* Alpha primitive. Read through Theme tokens (overlay/*, shadow/*, glass); never pick your own opacity. */
+  --alpha-black-8: #00000014; /* Alpha primitive. Read through Theme tokens (overlay/*, shadow/*, glass); never pick your own opacity. */
+  --alpha-black-20: #00000033; /* Alpha primitive. Read through Theme tokens (overlay/*, shadow/*, glass); never pick your own opacity. */
+  --alpha-black-28: #00000047; /* Alpha primitive. Read through Theme tokens (overlay/*, shadow/*, glass); never pick your own opacity. */
+  --alpha-black-32: #00000052; /* Alpha primitive. Read through Theme tokens (overlay/*, shadow/*, glass); never pick your own opacity. */
+  --alpha-black-48: #0000007a; /* Alpha primitive. Read through Theme tokens (overlay/*, shadow/*, glass); never pick your own opacity. */
+  --alpha-black-60: #00000099; /* Alpha primitive. Read through Theme tokens (overlay/*, shadow/*, glass); never pick your own opacity. */
+  --alpha-black-64: #000000a3; /* Alpha primitive. Read through Theme tokens (overlay/*, shadow/*, glass); never pick your own opacity. */
+  --alpha-white-0: #ffffff00; /* Alpha primitive. Read through Theme tokens (overlay/*, shadow/*, glass); never pick your own opacity. */
+  --alpha-white-8: #ffffff14; /* Alpha primitive. Read through Theme tokens (overlay/*, shadow/*, glass); never pick your own opacity. */
+  --alpha-white-16: #ffffff29; /* Alpha primitive. Read through Theme tokens (overlay/*, shadow/*, glass); never pick your own opacity. */
+  --alpha-white-28: #ffffff47; /* Alpha primitive. Read through Theme tokens (overlay/*, shadow/*, glass); never pick your own opacity. */
+  --alpha-white-32: #ffffff52; /* Alpha primitive. Read through Theme tokens (overlay/*, shadow/*, glass); never pick your own opacity. */
+  --alpha-white-62: #ffffff9e; /* Alpha primitive. Read through Theme tokens (overlay/*, shadow/*, glass); never pick your own opacity. */
+  --alpha-white-85: #ffffffd9; /* Alpha primitive. Read through Theme tokens (overlay/*, shadow/*, glass); never pick your own opacity. */
+  --alpha-blue-8: #005baa14; /* Alpha primitive. Read through Theme tokens (overlay/*, shadow/*, glass); never pick your own opacity. */
+  --alpha-blue-16: #005baa29; /* Alpha primitive. Read through Theme tokens (overlay/*, shadow/*, glass); never pick your own opacity. */
+  --alpha-blue-40: #005baa66; /* Alpha primitive. Read through Theme tokens (overlay/*, shadow/*, glass); never pick your own opacity. */
+  --alpha-teal-40: #0e8a8a66; /* Alpha primitive. Read through Theme tokens (overlay/*, shadow/*, glass); never pick your own opacity. */
+  --alpha-cobalt-40: #1565d866; /* Alpha primitive. Read through Theme tokens (overlay/*, shadow/*, glass); never pick your own opacity. */
+  --alpha-neutral-50-0: #f4f6f900; /* Alpha primitive. Read through Theme tokens (overlay/*, shadow/*, glass); never pick your own opacity. */
+  --alpha-neutral-50-92: #f4f6f9eb; /* Alpha primitive. Read through Theme tokens (overlay/*, shadow/*, glass); never pick your own opacity. */
+  --alpha-neutral-900-0: #0b1b2b00; /* Alpha primitive. Read through Theme tokens (overlay/*, shadow/*, glass); never pick your own opacity. */
+  --alpha-neutral-900-6: #0b1b2b0f; /* Alpha primitive. Read through Theme tokens (overlay/*, shadow/*, glass); never pick your own opacity. */
+  --alpha-neutral-900-10: #0b1b2b1a; /* Alpha primitive. Read through Theme tokens (overlay/*, shadow/*, glass); never pick your own opacity. */
+  --alpha-neutral-900-16: #0b1b2b29; /* Alpha primitive. Read through Theme tokens (overlay/*, shadow/*, glass); never pick your own opacity. */
+  --alpha-neutral-900-92: #0b1b2beb; /* Alpha primitive. Read through Theme tokens (overlay/*, shadow/*, glass); never pick your own opacity. */
+  --alpha-blue-950-0: #00225000; /* Alpha primitive. Read through Theme tokens (overlay/*, shadow/*, glass); never pick your own opacity. */
+  --alpha-blue-950-60: #00225099; /* Alpha primitive. Read through Theme tokens (overlay/*, shadow/*, glass); never pick your own opacity. */
+  --alpha-blue-950-90: #002250e5; /* Alpha primitive. Read through Theme tokens (overlay/*, shadow/*, glass); never pick your own opacity. */
+  --alpha-yellow-300-0: #ffc63300; /* Alpha primitive. Read through Theme tokens (overlay/*, shadow/*, glass); never pick your own opacity. */
+  --alpha-yellow-300-50: #ffc63380; /* Alpha primitive. Read through Theme tokens (overlay/*, shadow/*, glass); never pick your own opacity. */
+  --blue-50: #ebf4fc; /* Blue ramp, step 50. Primitive: designs use Theme tokens, which point here. */
+  --blue-100: #d4e7f8; /* Blue ramp, step 100. Primitive: designs use Theme tokens, which point here. */
+  --blue-200: #c4daef; /* Blue ramp, step 200. Primitive: designs use Theme tokens, which point here. */
+  --blue-300: #a9cef0; /* Blue ramp, step 300. Primitive: designs use Theme tokens, which point here. */
+  --blue-400: #74aee4; /* Blue ramp, step 400. Primitive: designs use Theme tokens, which point here. */
+  --blue-500: #2c74ba; /* Blue ramp, step 500. Primitive: designs use Theme tokens, which point here. */
+  --blue-600: #005baa; /* Blue ramp, step 600. Primitive: designs use Theme tokens, which point here. */
+  --blue-700: #005098; /* Blue ramp, step 700. Primitive: designs use Theme tokens, which point here. */
+  --blue-800: #00437f; /* Blue ramp, step 800. Primitive: designs use Theme tokens, which point here. */
+  --blue-900: #003565; /* Blue ramp, step 900. Primitive: designs use Theme tokens, which point here. */
+  --blue-950: #002250; /* Blue ramp, step 950. Primitive: designs use Theme tokens, which point here. */
+  --yellow-50: #fff8e6; /* Yellow ramp, step 50. Primitive: designs use Theme tokens, which point here. */
+  --yellow-100: #ffefc2; /* Yellow ramp, step 100. Primitive: designs use Theme tokens, which point here. */
+  --yellow-200: #ffe08a; /* Yellow ramp, step 200. Primitive: designs use Theme tokens, which point here. */
+  --yellow-300: #ffc633; /* Yellow ramp, step 300. Primitive: designs use Theme tokens, which point here. */
+  --yellow-400: #f5b000; /* Yellow ramp, step 400. Primitive: designs use Theme tokens, which point here. */
+  --yellow-500: #d18f00; /* Yellow ramp, step 500. Primitive: designs use Theme tokens, which point here. */
+  --yellow-600: #a36b00; /* Yellow ramp, step 600. Primitive: designs use Theme tokens, which point here. */
+  --yellow-700: #8a5a00; /* Yellow ramp, step 700. Primitive: designs use Theme tokens, which point here. */
+  --yellow-800: #693c00; /* Yellow ramp, step 800. Primitive: designs use Theme tokens, which point here. */
+  --yellow-900: #482400; /* Yellow ramp, step 900. Primitive: designs use Theme tokens, which point here. */
+  --yellow-950: #280e00; /* Yellow ramp, step 950. Primitive: designs use Theme tokens, which point here. */
+  --violet-50: #f3f0ff; /* Violet ramp, step 50. Primitive: designs use Theme tokens, which point here. */
+  --violet-100: #dcdcff; /* Violet ramp, step 100. Primitive: designs use Theme tokens, which point here. */
+  --violet-200: #c4c1ff; /* Violet ramp, step 200. Primitive: designs use Theme tokens, which point here. */
+  --violet-300: #aca6fe; /* Violet ramp, step 300. Primitive: designs use Theme tokens, which point here. */
+  --violet-400: #9488f8; /* Violet ramp, step 400. Primitive: designs use Theme tokens, which point here. */
+  --violet-500: #7c67f0; /* Violet ramp, step 500. Primitive: designs use Theme tokens, which point here. */
+  --violet-600: #6334e3; /* Violet ramp, step 600. Primitive: designs use Theme tokens, which point here. */
+  --violet-700: #4f23bb; /* Violet ramp, step 700. Primitive: designs use Theme tokens, which point here. */
+  --violet-800: #3c1195; /* Violet ramp, step 800. Primitive: designs use Theme tokens, which point here. */
+  --violet-900: #290070; /* Violet ramp, step 900. Primitive: designs use Theme tokens, which point here. */
+  --violet-950: #19004d; /* Violet ramp, step 950. Primitive: designs use Theme tokens, which point here. */
+  --neutral-50: #f4f6f9; /* Neutral ramp, step 50. Primitive: designs use Theme tokens, which point here. */
+  --neutral-100: #ebeff4; /* Neutral ramp, step 100. Primitive: designs use Theme tokens, which point here. */
+  --neutral-200: #dde3ea; /* Neutral ramp, step 200. Primitive: designs use Theme tokens, which point here. */
+  --neutral-300: #c5cdd8; /* Neutral ramp, step 300. Primitive: designs use Theme tokens, which point here. */
+  --neutral-400: #9aa5b4; /* Neutral ramp, step 400. Primitive: designs use Theme tokens, which point here. */
+  --neutral-500: #646f81; /* Neutral ramp, step 500. Primitive: designs use Theme tokens, which point here. */
+  --neutral-600: #4f5969; /* Neutral ramp, step 600. Primitive: designs use Theme tokens, which point here. */
+  --neutral-700: #38414d; /* Neutral ramp, step 700. Primitive: designs use Theme tokens, which point here. */
+  --neutral-800: #1f2e3d; /* Neutral ramp, step 800. Primitive: designs use Theme tokens, which point here. */
+  --neutral-900: #0b1b2b; /* Neutral ramp, step 900. Primitive: designs use Theme tokens, which point here. */
+  --neutral-950: #040a12; /* Neutral ramp, step 950. Primitive: designs use Theme tokens, which point here. */
+  --c-white: #ffffff; /* Generic white primitive. Black only through Alpha. */
+  --c-black: #000000; /* Generic black primitive. Black only through Alpha. */
+  --green-50: #ebfaf1; /* Green ramp, step 50. Primitive: designs use Theme tokens, which point here. */
+  --green-100: #d8eee0; /* Green ramp, step 100. Primitive: designs use Theme tokens, which point here. */
+  --green-200: #b5d7bc; /* Green ramp, step 200. Primitive: designs use Theme tokens, which point here. */
+  --green-300: #96c5a0; /* Green ramp, step 300. Primitive: designs use Theme tokens, which point here. */
+  --green-400: #74b284; /* Green ramp, step 400. Primitive: designs use Theme tokens, which point here. */
+  --green-500: #12a150; /* Green ramp, step 500. Primitive: designs use Theme tokens, which point here. */
+  --green-600: #0b8441; /* Green ramp, step 600. Primitive: designs use Theme tokens, which point here. */
+  --green-700: #086633; /* Green ramp, step 700. Primitive: designs use Theme tokens, which point here. */
+  --green-800: #004f1f; /* Green ramp, step 800. Primitive: designs use Theme tokens, which point here. */
+  --green-900: #00360f; /* Green ramp, step 900. Primitive: designs use Theme tokens, which point here. */
+  --green-950: #001f02; /* Green ramp, step 950. Primitive: designs use Theme tokens, which point here. */
+  --orange-50: #fff5ec; /* Orange ramp, step 50. Primitive: designs use Theme tokens, which point here. */
+  --orange-100: #fbe0ca; /* Orange ramp, step 100. Primitive: designs use Theme tokens, which point here. */
+  --orange-200: #f5caa7; /* Orange ramp, step 200. Primitive: designs use Theme tokens, which point here. */
+  --orange-300: #eeb382; /* Orange ramp, step 300. Primitive: designs use Theme tokens, which point here. */
+  --orange-400: #e69a57; /* Orange ramp, step 400. Primitive: designs use Theme tokens, which point here. */
+  --orange-500: #d97b00; /* Orange ramp, step 500. Primitive: designs use Theme tokens, which point here. */
+  --orange-600: #b46100; /* Orange ramp, step 600. Primitive: designs use Theme tokens, which point here. */
+  --orange-700: #904900; /* Orange ramp, step 700. Primitive: designs use Theme tokens, which point here. */
+  --orange-800: #6d3200; /* Orange ramp, step 800. Primitive: designs use Theme tokens, which point here. */
+  --orange-900: #4b1e00; /* Orange ramp, step 900. Primitive: designs use Theme tokens, which point here. */
+  --orange-950: #2b0b00; /* Orange ramp, step 950. Primitive: designs use Theme tokens, which point here. */
+  --red-50: #fcebea; /* Red ramp, step 50. Primitive: designs use Theme tokens, which point here. */
+  --red-100: #fed6d2; /* Red ramp, step 100. Primitive: designs use Theme tokens, which point here. */
+  --red-200: #f7bab4; /* Red ramp, step 200. Primitive: designs use Theme tokens, which point here. */
+  --red-300: #ee9c95; /* Red ramp, step 300. Primitive: designs use Theme tokens, which point here. */
+  --red-400: #e37c75; /* Red ramp, step 400. Primitive: designs use Theme tokens, which point here. */
+  --red-500: #e0313b; /* Red ramp, step 500. Primitive: designs use Theme tokens, which point here. */
+  --red-600: #bf1f29; /* Red ramp, step 600. Primitive: designs use Theme tokens, which point here. */
+  --red-700: #96161f; /* Red ramp, step 700. Primitive: designs use Theme tokens, which point here. */
+  --red-800: #79000d; /* Red ramp, step 800. Primitive: designs use Theme tokens, which point here. */
+  --red-900: #580002; /* Red ramp, step 900. Primitive: designs use Theme tokens, which point here. */
+  --red-950: #3d080c; /* Red ramp, step 950. Primitive: designs use Theme tokens, which point here. */
+  --teal-50: #ebf7f6; /* Teal ramp, step 50. Primitive: designs use Theme tokens, which point here. */
+  --teal-100: #d3e9e8; /* Teal ramp, step 100. Primitive: designs use Theme tokens, which point here. */
+  --teal-200: #b6d8d8; /* Teal ramp, step 200. Primitive: designs use Theme tokens, which point here. */
+  --teal-300: #98c7c6; /* Teal ramp, step 300. Primitive: designs use Theme tokens, which point here. */
+  --teal-400: #77b5b5; /* Teal ramp, step 400. Primitive: designs use Theme tokens, which point here. */
+  --teal-500: #52a2a1; /* Teal ramp, step 500. Primitive: designs use Theme tokens, which point here. */
+  --teal-600: #0e8a8a; /* Teal ramp, step 600. Primitive: designs use Theme tokens, which point here. */
+  --teal-700: #006c6d; /* Teal ramp, step 700. Primitive: designs use Theme tokens, which point here. */
+  --teal-800: #014e4e; /* Teal ramp, step 800. Primitive: designs use Theme tokens, which point here. */
+  --teal-900: #003636; /* Teal ramp, step 900. Primitive: designs use Theme tokens, which point here. */
+  --teal-950: #001d1d; /* Teal ramp, step 950. Primitive: designs use Theme tokens, which point here. */
+  --cobalt-50: #eaf2fd; /* Cobalt ramp, step 50. Primitive: designs use Theme tokens, which point here. */
+  --cobalt-100: #d0e3ff; /* Cobalt ramp, step 100. Primitive: designs use Theme tokens, which point here. */
+  --cobalt-200: #b1cefc; /* Cobalt ramp, step 200. Primitive: designs use Theme tokens, which point here. */
+  --cobalt-300: #90b8f6; /* Cobalt ramp, step 300. Primitive: designs use Theme tokens, which point here. */
+  --cobalt-400: #6fa1ef; /* Cobalt ramp, step 400. Primitive: designs use Theme tokens, which point here. */
+  --cobalt-500: #4a87e6; /* Cobalt ramp, step 500. Primitive: designs use Theme tokens, which point here. */
+  --cobalt-600: #1565d8; /* Cobalt ramp, step 600. Primitive: designs use Theme tokens, which point here. */
+  --cobalt-700: #054eb0; /* Cobalt ramp, step 700. Primitive: designs use Theme tokens, which point here. */
+  --cobalt-800: #00388a; /* Cobalt ramp, step 800. Primitive: designs use Theme tokens, which point here. */
+  --cobalt-900: #002366; /* Cobalt ramp, step 900. Primitive: designs use Theme tokens, which point here. */
+  --cobalt-950: #000f44; /* Cobalt ramp, step 950. Primitive: designs use Theme tokens, which point here. */
+  --vermilion-50: #feeee9; /* Vermilion ramp, step 50. Primitive: designs use Theme tokens, which point here. */
+  --vermilion-100: #feddd3; /* Vermilion ramp, step 100. Primitive: designs use Theme tokens, which point here. */
+  --vermilion-200: #fec3b3; /* Vermilion ramp, step 200. Primitive: designs use Theme tokens, which point here. */
+  --vermilion-300: #f8a993; /* Vermilion ramp, step 300. Primitive: designs use Theme tokens, which point here. */
+  --vermilion-400: #f18d72; /* Vermilion ramp, step 400. Primitive: designs use Theme tokens, which point here. */
+  --vermilion-500: #f4511e; /* Vermilion ramp, step 500. Primitive: designs use Theme tokens, which point here. */
+  --vermilion-600: #d03d08; /* Vermilion ramp, step 600. Primitive: designs use Theme tokens, which point here. */
+  --vermilion-700: #a42e05; /* Vermilion ramp, step 700. Primitive: designs use Theme tokens, which point here. */
+  --vermilion-800: #802102; /* Vermilion ramp, step 800. Primitive: designs use Theme tokens, which point here. */
+  --vermilion-900: #5d1500; /* Vermilion ramp, step 900. Primitive: designs use Theme tokens, which point here. */
+  --vermilion-950: #431204; /* Vermilion ramp, step 950. Primitive: designs use Theme tokens, which point here. */
+  --syriatel-50: #fff1ed; /* Syriatel partner ramp. Partner touches only (logo, badge, payment option). */
+  --syriatel-100: #ffd3ca; /* Syriatel partner ramp. Partner touches only (logo, badge, payment option). */
+  --syriatel-200: #ffb5a7; /* Syriatel partner ramp. Partner touches only (logo, badge, payment option). */
+  --syriatel-300: #ff9281; /* Syriatel partner ramp. Partner touches only (logo, badge, payment option). */
+  --syriatel-400: #ff6452; /* Syriatel partner ramp. Partner touches only (logo, badge, payment option). */
+  --syriatel-500: #fe0000; /* Syriatel partner ramp. Partner touches only (logo, badge, payment option). */
+  --syriatel-600: #d60000; /* Syriatel partner ramp. Partner touches only (logo, badge, payment option). */
+  --syriatel-700: #ad0000; /* Syriatel partner ramp. Partner touches only (logo, badge, payment option). */
+  --syriatel-800: #840000; /* Syriatel partner ramp. Partner touches only (logo, badge, payment option). */
+  --syriatel-900: #5c0000; /* Syriatel partner ramp. Partner touches only (logo, badge, payment option). */
+  --syriatel-950: #380000; /* Syriatel partner ramp. Partner touches only (logo, badge, payment option). */
+  --dark-canvas: #1c2333; /* Dark Soft primitive from the Merchant app. Feeds the Dark theme; use Theme tokens in designs. */
+  --dark-surface: #252e3f; /* Dark Soft primitive from the Merchant app. Feeds the Dark theme; use Theme tokens in designs. */
+  --dark-surface-sunken: #2e3849; /* Dark Soft primitive from the Merchant app. Feeds the Dark theme; use Theme tokens in designs. */
+  --dark-border-subtle: #333e51; /* Dark Soft primitive from the Merchant app. Feeds the Dark theme; use Theme tokens in designs. */
+  --dark-border: #414d63; /* Dark Soft primitive from the Merchant app. Feeds the Dark theme; use Theme tokens in designs. */
+  --dark-border-strong: #5a677f; /* Dark Soft primitive from the Merchant app. Feeds the Dark theme; use Theme tokens in designs. */
+  --dark-text-primary: #f1f4f8; /* Dark Soft primitive from the Merchant app. Feeds the Dark theme; use Theme tokens in designs. */
+  --dark-text-secondary: #c9d1dc; /* Dark Soft primitive from the Merchant app. Feeds the Dark theme; use Theme tokens in designs. */
+  --dark-text-tertiary: #a6b1c0; /* Dark Soft primitive from the Merchant app. Feeds the Dark theme; use Theme tokens in designs. */
+  --dark-icon-primary: #fafbfc; /* Dark Soft primitive from the Merchant app. Feeds the Dark theme; use Theme tokens in designs. */
+  --dark-inverse: #e8edf4; /* Dark Soft primitive from the Merchant app. Feeds the Dark theme; use Theme tokens in designs. */
+  --dark-blue: #1c70c0; /* Dark Soft primitive from the Merchant app. Feeds the Dark theme; use Theme tokens in designs. */
+  --dark-blue-border: #3f8ed6; /* Dark Soft primitive from the Merchant app. Feeds the Dark theme; use Theme tokens in designs. */
+  --dark-blue-subtle: #24426a; /* Dark Soft primitive from the Merchant app. Feeds the Dark theme; use Theme tokens in designs. */
+  --dark-blue-subtle-hover: #1c4775; /* Dark Soft primitive from the Merchant app. Feeds the Dark theme; use Theme tokens in designs. */
+  --dark-teal-subtle: #174852; /* Dark Soft primitive from the Merchant app. Feeds the Dark theme; use Theme tokens in designs. */
+  --dark-teal-subtle-hover: #16525b; /* Dark Soft primitive from the Merchant app. Feeds the Dark theme; use Theme tokens in designs. */
+  --dark-cobalt-subtle: #193b6e; /* Dark Soft primitive from the Merchant app. Feeds the Dark theme; use Theme tokens in designs. */
+  --dark-cobalt-subtle-hover: #19417f; /* Dark Soft primitive from the Merchant app. Feeds the Dark theme; use Theme tokens in designs. */
+  --dark-green-text: #74d9a1; /* Dark Soft primitive from the Merchant app. Feeds the Dark theme; use Theme tokens in designs. */
+  --dark-green-subtle: #1c4636; /* Dark Soft primitive from the Merchant app. Feeds the Dark theme; use Theme tokens in designs. */
+  --dark-yellow-text: #ffd466; /* Dark Soft primitive from the Merchant app. Feeds the Dark theme; use Theme tokens in designs. */
+  --dark-yellow-subtle: #4d3f1c; /* Dark Soft primitive from the Merchant app. Feeds the Dark theme; use Theme tokens in designs. */
+  --dark-orange-subtle: #463628; /* Dark Soft primitive from the Merchant app. Feeds the Dark theme; use Theme tokens in designs. */
+  --dark-red-text: #f58b91; /* Dark Soft primitive from the Merchant app. Feeds the Dark theme; use Theme tokens in designs. */
+  --dark-red-border: #ef5a62; /* Dark Soft primitive from the Merchant app. Feeds the Dark theme; use Theme tokens in designs. */
+  --dark-red-subtle: #55282f; /* Dark Soft primitive from the Merchant app. Feeds the Dark theme; use Theme tokens in designs. */
+  --dark-violet-text: #b9a4ff; /* Dark Soft primitive from the Merchant app. Feeds the Dark theme; use Theme tokens in designs. */
+  --dark-violet-subtle: #3a2f68; /* Dark Soft primitive from the Merchant app. Feeds the Dark theme; use Theme tokens in designs. */
+  --dark-syriatel-subtle: #4e1b28; /* Dark Soft primitive from the Merchant app. Feeds the Dark theme; use Theme tokens in designs. */
+  --map-light-land: #f2f1ee; /* Map palette, light. From the Safeer driver map. Designs use map/land. */
+  --map-dark-land: #1a1f29; /* Map palette, dark. From the Safeer driver map. Designs use map/land. */
+  --map-light-mountain: #e9e5d9; /* Map palette, light. From the Safeer driver map. Designs use map/mountain. */
+  --map-dark-mountain: #20242c; /* Map palette, dark. From the Safeer driver map. Designs use map/mountain. */
+  --map-light-mountain-shade: #e1dccb; /* Map palette, light. From the Safeer driver map. Designs use map/mountain-shade. */
+  --map-dark-mountain-shade: #252a33; /* Map palette, dark. From the Safeer driver map. Designs use map/mountain-shade. */
+  --map-light-farmland: #e3ecd6; /* Map palette, light. From the Safeer driver map. Designs use map/farmland. */
+  --map-dark-farmland: #1c241e; /* Map palette, dark. From the Safeer driver map. Designs use map/farmland. */
+  --map-light-city-center: #f5eed9; /* Map palette, light. From the Safeer driver map. Designs use map/city-center. */
+  --map-dark-city-center: #22242a; /* Map palette, dark. From the Safeer driver map. Designs use map/city-center. */
+  --map-light-old-city: #efe3c4; /* Map palette, light. From the Safeer driver map. Designs use map/old-city. */
+  --map-dark-old-city: #29271f; /* Map palette, dark. From the Safeer driver map. Designs use map/old-city. */
+  --map-light-campus: #ebe7f2; /* Map palette, light. From the Safeer driver map. Designs use map/campus. */
+  --map-dark-campus: #22212d; /* Map palette, dark. From the Safeer driver map. Designs use map/campus. */
+  --map-light-park: #cde7c6; /* Map palette, light. From the Safeer driver map. Designs use map/park. */
+  --map-dark-park: #1d2b21; /* Map palette, dark. From the Safeer driver map. Designs use map/park. */
+  --map-light-water: #a8d2f3; /* Map palette, light. From the Safeer driver map. Designs use map/water. */
+  --map-dark-water: #22405b; /* Map palette, dark. From the Safeer driver map. Designs use map/water. */
+  --map-light-road-minor: #d3d9e0; /* Map palette, light. From the Safeer driver map. Designs use map/road-minor. */
+  --map-dark-road-minor: #323a47; /* Map palette, dark. From the Safeer driver map. Designs use map/road-minor. */
+  --map-light-road-major: #c9d0d9; /* Map palette, light. From the Safeer driver map. Designs use map/road-major. */
+  --map-dark-road-major: #3b4453; /* Map palette, dark. From the Safeer driver map. Designs use map/road-major. */
+  --map-light-road-highway: #c0c9d3; /* Map palette, light. From the Safeer driver map. Designs use map/road-highway. */
+  --map-dark-road-highway: #465062; /* Map palette, dark. From the Safeer driver map. Designs use map/road-highway. */
+  --map-light-label: #5f6672; /* Map palette, light. From the Safeer driver map. Designs use map/label. */
+  --map-dark-label: #9aa4b4; /* Map palette, dark. From the Safeer driver map. Designs use map/label. */
+  --map-light-label-district: #454d5b; /* Map palette, light. From the Safeer driver map. Designs use map/label-district. */
+  --map-dark-label-district: #c0c8d6; /* Map palette, dark. From the Safeer driver map. Designs use map/label-district. */
+  --map-light-label-old-city: #8b6a36; /* Map palette, light. From the Safeer driver map. Designs use map/label-old-city. */
+  --map-dark-label-old-city: #b09468; /* Map palette, dark. From the Safeer driver map. Designs use map/label-old-city. */
+  --map-light-label-mountain: #8a7650; /* Map palette, light. From the Safeer driver map. Designs use map/label-mountain. */
+  --map-dark-label-mountain: #a8987a; /* Map palette, dark. From the Safeer driver map. Designs use map/label-mountain. */
+  --map-light-label-halo: #f2f1ee; /* Map palette, light. From the Safeer driver map. Designs use map/label-halo. */
+  --map-dark-label-halo: #1a1f29; /* Map palette, dark. From the Safeer driver map. Designs use map/label-halo. */
+  --shadow-xs: 0px 1px 2px 0px #0b1b2b0f; /* Buttons, inputs and chips. Colors read shadow-soft, so Dark is automatic. */
+  --shadow-sm: 0px 1px 2px 0px #0b1b2b0f, 0px 4px 12px 0px #0b1b2b0f; /* Cards on a page. */
+  --shadow-md: 0px 2px 6px 0px #0b1b2b0f, 0px 10px 28px -6px #0b1b2b1a; /* Selected items, sticky headers and dropdowns. */
+  --shadow-lg: 0px 4px 10px 0px #0b1b2b0f, 0px 16px 40px -8px #0b1b2b1a; /* Map buttons, floating buttons and popovers. */
+  --shadow-xl: 0px 6px 16px 0px #0b1b2b0f, 0px 24px 64px -12px #0b1b2b29; /* Bottom sheets and side panels. */
+  --shadow-2xl: 0px 8px 24px 0px #0b1b2b1a, 0px 32px 80px -16px #0b1b2b29; /* Large dialogs, mostly on the web. */
+  --shadow-top: 0px -6px 24px 0px #0b1b2b1a; /* Bottom bars and the top edge of sheets. Casts upward. */
+  --focus-default: 0px 0px 0px 2px #ffffff, 0px 0px 0px 4px #005baa; /* Keyboard focus, default: 2px gap in focus-gap, then a 2px ring in focus-ring. */
+  --focus-error: 0px 0px 0px 2px #ffffff, 0px 0px 0px 4px #bf1f29; /* Keyboard focus on an error field. */
+  --focus-warning: 0px 0px 0px 2px #ffffff, 0px 0px 0px 4px #d97b00; /* A field with a warning that has the keyboard focus. */
+  --focus-success: 0px 0px 0px 2px #ffffff, 0px 0px 0px 4px #0b8441; /* A field that passed validation and has the keyboard focus. */
+  --focus-neutral: 0px 0px 0px 2px #ffffff, 0px 0px 0px 4px #646f81; /* Gray buttons, neutral chips and plain surfaces. */
+}
+[data-theme="yallago-dark"] {
+  --text-primary: #f1f4f8;
+  --text-secondary: #c9d1dc;
+  --text-tertiary: #a6b1c0;
+  --text-disabled: #4f5969;
+  --text-inverse: #0b1b2b;
+  --text-brand: #74aee4;
+  --text-link: #74aee4;
+  --text-link-hover: #a9cef0;
+  --text-success: #74d9a1;
+  --text-warning: #eeb382;
+  --text-error: #f58b91;
+  --text-highlight: #ffd466;
+  --text-highlight-strong: #ffc633;
+  --text-promo: #b9a4ff;
+  --icon-primary: #fafbfc;
+  --icon-secondary: #9aa5b4;
+  --icon-disabled: #5a677f;
+  --icon-inverse: #0b1b2b;
+  --icon-brand: #74aee4;
+  --icon-brand-hover: #a9cef0;
+  --icon-success: #74d9a1;
+  --icon-warning: #e69a57;
+  --icon-error: #f58b91;
+  --icon-rating: #ffc633;
+  --icon-highlight: #ffd466;
+  --icon-promo: #b9a4ff;
+  --surface-page: #1c2333;
+  --surface-card: #252e3f;
+  --surface-raised: #2e3849;
+  --surface-sunken: #2e3849;
+  --surface-hover: #2e3849;
+  --surface-pressed: #333e51;
+  --surface-selected: #24426a;
+  --surface-disabled: #2e3849;
+  --surface-inverse: #e8edf4;
+  --surface-brand: #1c70c0;
+  --surface-brand-subtle: #24426a;
+  --surface-success-subtle: #1c4636;
+  --surface-warning-subtle: #463628;
+  --surface-error-subtle: #55282f;
+  --surface-highlight-subtle: #4d3f1c;
+  --surface-promo-subtle: #3a2f68;
+  --surface-skeleton: #2e3849;
+  --surface-skeleton-shimmer: #ffffff29;
+  --surface-glass: #0000007a;
+  --surface-heat-1-subtle: #463628;
+  --surface-heat-2-subtle: #431204;
+  --surface-heat-3-subtle: #5d1500;
+  --surface-heat-4-subtle: #55282f;
+  --border-default: #414d63;
+  --border-subtle: #333e51;
+  --border-strong: #5a677f;
+  --border-disabled: #333e51;
+  --border-brand: #3f8ed6;
+  --border-brand-strong: #1c70c0;
+  --border-selected: #1c70c0;
+  --border-focus: #74aee4;
+  --border-success: #74b284;
+  --border-warning: #e69a57;
+  --border-error: #ef5a62;
+  --border-glass: #ffffff29;
+  --border-surface: #252e3f;
+  --action-primary: #1c70c0;
+  --action-primary-hover: #005baa;
+  --action-primary-pressed: #00437f;
+  --action-secondary: #24426a;
+  --action-secondary-hover: #1c4775;
+  --action-neutral: #2e3849;
+  --action-neutral-hover: #333e51;
+  --action-disabled: #2e3849;
+  --status-info: #2c74ba;
+  --status-highlight: #ffc633;
+  --overlay-scrim: #000000a3;
+  --overlay-hover: #ffffff14;
+  --overlay-pressed: #ffffff29;
+  --partner-syriatel-subtle: #4e1b28;
+  --shadow-soft: #00000052;
+  --shadow-medium: #0000007a;
+  --shadow-strong: #000000a3;
+  --shadow-glow: #005baa66;
+  --control-inactive: #5a677f;
+  --illustration-pattern: #3f8ed6;
+  --illustration-pattern-warm: #6d3200;
+  --focus-ring: #74aee4;
+  --focus-ring-error: #ef5a62;
+  --focus-ring-warning: #e69a57;
+  --focus-ring-success: #74b284;
+  --focus-ring-neutral: #a6b1c0;
+  --focus-gap: #252e3f;
+  --chart-1: #74aee4;
+  --chart-2: #77b5b5;
+  --chart-3: #ffc633;
+  --chart-4: #f18d72;
+  --chart-5: #9488f8;
+  --chart-6: #646f81;
+  --heat-1: #e69a57;
+  --heat-2: #f18d72;
+  --heat-3: #f4511e;
+  --heat-4: #e0313b;
+  --map-land: #1a1f29;
+  --map-mountain: #20242c;
+  --map-mountain-shade: #252a33;
+  --map-farmland: #1c241e;
+  --map-city-center: #22242a;
+  --map-old-city: #29271f;
+  --map-campus: #22212d;
+  --map-park: #1d2b21;
+  --map-water: #22405b;
+  --map-road-minor: #323a47;
+  --map-road-major: #3b4453;
+  --map-road-highway: #465062;
+  --map-label: #9aa4b4;
+  --map-label-district: #c0c8d6;
+  --map-label-old-city: #b09468;
+  --map-label-mountain: #a8987a;
+  --map-label-halo: #1a1f29;
+  --brand-primary: #005baa;
+  --brand-primary-hover: #005098;
+  --brand-primary-pressed: #00437f;
+  --brand-primary-on-dark: #1c70c0;
+  --brand-primary-on-dark-hover: #005baa;
+  --brand-identity: #005baa;
+  --brand-identity-on-dark: #74aee4;
+  --brand-text: #005baa;
+  --brand-text-hover: #00437f;
+  --brand-text-on-dark: #74aee4;
+  --brand-text-on-dark-hover: #a9cef0;
+  --brand-subtle: #ebf4fc;
+  --brand-subtle-hover: #d4e7f8;
+  --brand-subtle-on-dark: #24426a;
+  --brand-subtle-on-dark-hover: #1c4775;
+  --brand-border: #c4daef;
+  --brand-border-on-dark: #3f8ed6;
+  --brand-scale-50: #ebf4fc;
+  --brand-scale-100: #d4e7f8;
+  --brand-scale-200: #c4daef;
+  --brand-scale-300: #a9cef0;
+  --brand-scale-400: #74aee4;
+  --brand-scale-500: #2c74ba;
+  --brand-scale-600: #005baa;
+  --brand-scale-700: #005098;
+  --brand-scale-800: #00437f;
+  --brand-scale-900: #003565;
+  --brand-scale-950: #002250;
+  --brand-glow: #005baa66;
+  --shadow-xs: 0px 1px 2px 0px #00000052;
+  --shadow-sm: 0px 1px 2px 0px #00000052, 0px 4px 12px 0px #00000052;
+  --shadow-md: 0px 2px 6px 0px #00000052, 0px 10px 28px -6px #0000007a;
+  --shadow-lg: 0px 4px 10px 0px #00000052, 0px 16px 40px -8px #0000007a;
+  --shadow-xl: 0px 6px 16px 0px #00000052, 0px 24px 64px -12px #000000a3;
+  --shadow-2xl: 0px 8px 24px 0px #0000007a, 0px 32px 80px -16px #000000a3;
+  --shadow-top: 0px -6px 24px 0px #0000007a;
+  --focus-default: 0px 0px 0px 2px #252e3f, 0px 0px 0px 4px #74aee4;
+  --focus-error: 0px 0px 0px 2px #252e3f, 0px 0px 0px 4px #ef5a62;
+  --focus-warning: 0px 0px 0px 2px #252e3f, 0px 0px 0px 4px #e69a57;
+  --focus-success: 0px 0px 0px 2px #252e3f, 0px 0px 0px 4px #74b284;
+  --focus-neutral: 0px 0px 0px 2px #252e3f, 0px 0px 0px 4px #a6b1c0;
+}
+[data-theme="grocery-light"] {
+  --text-primary: #0b1b2b;
+  --text-secondary: #4f5969;
+  --text-tertiary: #646f81;
+  --text-disabled: #9aa5b4;
+  --text-inverse: #ffffff;
+  --text-brand: #006c6d;
+  --text-link: #006c6d;
+  --text-link-hover: #014e4e;
+  --text-success: #086633;
+  --text-warning: #904900;
+  --text-error: #bf1f29;
+  --text-highlight: #8a5a00;
+  --text-highlight-strong: #f5b000;
+  --text-promo: #6334e3;
+  --icon-primary: #0b1b2b;
+  --icon-secondary: #646f81;
+  --icon-disabled: #c5cdd8;
+  --icon-inverse: #ffffff;
+  --icon-brand: #0e8a8a;
+  --icon-brand-hover: #014e4e;
+  --icon-success: #0b8441;
+  --icon-warning: #b46100;
+  --icon-error: #bf1f29;
+  --icon-rating: #f5b000;
+  --icon-highlight: #8a5a00;
+  --icon-promo: #6334e3;
+  --surface-page: #ffffff;
+  --surface-card: #ffffff;
+  --surface-raised: #ffffff;
+  --surface-sunken: #ebeff4;
+  --surface-hover: #f4f6f9;
+  --surface-pressed: #ebeff4;
+  --surface-selected: #ebf7f6;
+  --surface-disabled: #ebeff4;
+  --surface-inverse: #0b1b2b;
+  --surface-brand: #006c6d;
+  --surface-brand-subtle: #ebf7f6;
+  --surface-success-subtle: #ebfaf1;
+  --surface-warning-subtle: #fff5ec;
+  --surface-error-subtle: #fcebea;
+  --surface-highlight-subtle: #fff8e6;
+  --surface-promo-subtle: #f3f0ff;
+  --surface-skeleton: #ebeff4;
+  --surface-skeleton-shimmer: #ffffff9e;
+  --surface-glass: #ffffff9e;
+  --surface-heat-1-subtle: #fbe0ca;
+  --surface-heat-2-subtle: #feeee9;
+  --surface-heat-3-subtle: #feddd3;
+  --surface-heat-4-subtle: #fed6d2;
+  --border-default: #dde3ea;
+  --border-subtle: #ebeff4;
+  --border-strong: #c5cdd8;
+  --border-disabled: #dde3ea;
+  --border-brand: #b6d8d8;
+  --border-brand-strong: #006c6d;
+  --border-selected: #006c6d;
+  --border-focus: #006c6d;
+  --border-success: #0b8441;
+  --border-warning: #d97b00;
+  --border-error: #bf1f29;
+  --border-glass: #ffffff9e;
+  --border-surface: #ffffff;
+  --action-primary: #006c6d;
+  --action-primary-hover: #014e4e;
+  --action-primary-pressed: #003636;
+  --action-secondary: #ebf7f6;
+  --action-secondary-hover: #d3e9e8;
+  --action-neutral: #ebeff4;
+  --action-neutral-hover: #dde3ea;
+  --action-disabled: #dde3ea;
+  --status-info: #005baa;
+  --status-highlight: #f5b000;
+  --overlay-scrim: #00000047;
+  --overlay-hover: #00000014;
+  --overlay-pressed: #00000033;
+  --partner-syriatel-subtle: #fff1ed;
+  --shadow-soft: #0b1b2b0f;
+  --shadow-medium: #0b1b2b1a;
+  --shadow-strong: #0b1b2b29;
+  --shadow-glow: #0e8a8a66;
+  --control-inactive: #c5cdd8;
+  --illustration-pattern: #b6d8d8;
+  --illustration-pattern-warm: #f5caa7;
+  --focus-ring: #006c6d;
+  --focus-ring-error: #bf1f29;
+  --focus-ring-warning: #d97b00;
+  --focus-ring-success: #0b8441;
+  --focus-ring-neutral: #646f81;
+  --focus-gap: #ffffff;
+  --chart-1: #005baa;
+  --chart-2: #0e8a8a;
+  --chart-3: #f5b000;
+  --chart-4: #f4511e;
+  --chart-5: #7c67f0;
+  --chart-6: #9aa5b4;
+  --heat-1: #d97b00;
+  --heat-2: #f4511e;
+  --heat-3: #d03d08;
+  --heat-4: #bf1f29;
+  --map-land: #f2f1ee;
+  --map-mountain: #e9e5d9;
+  --map-mountain-shade: #e1dccb;
+  --map-farmland: #e3ecd6;
+  --map-city-center: #f5eed9;
+  --map-old-city: #efe3c4;
+  --map-campus: #ebe7f2;
+  --map-park: #cde7c6;
+  --map-water: #a8d2f3;
+  --map-road-minor: #d3d9e0;
+  --map-road-major: #c9d0d9;
+  --map-road-highway: #c0c9d3;
+  --map-label: #5f6672;
+  --map-label-district: #454d5b;
+  --map-label-old-city: #8b6a36;
+  --map-label-mountain: #8a7650;
+  --map-label-halo: #f2f1ee;
+  --brand-primary: #006c6d;
+  --brand-primary-hover: #014e4e;
+  --brand-primary-pressed: #003636;
+  --brand-primary-on-dark: #006c6d;
+  --brand-primary-on-dark-hover: #014e4e;
+  --brand-identity: #0e8a8a;
+  --brand-identity-on-dark: #77b5b5;
+  --brand-text: #006c6d;
+  --brand-text-hover: #014e4e;
+  --brand-text-on-dark: #77b5b5;
+  --brand-text-on-dark-hover: #98c7c6;
+  --brand-subtle: #ebf7f6;
+  --brand-subtle-hover: #d3e9e8;
+  --brand-subtle-on-dark: #174852;
+  --brand-subtle-on-dark-hover: #16525b;
+  --brand-border: #b6d8d8;
+  --brand-border-on-dark: #52a2a1;
+  --brand-scale-50: #ebf7f6;
+  --brand-scale-100: #d3e9e8;
+  --brand-scale-200: #b6d8d8;
+  --brand-scale-300: #98c7c6;
+  --brand-scale-400: #77b5b5;
+  --brand-scale-500: #52a2a1;
+  --brand-scale-600: #0e8a8a;
+  --brand-scale-700: #006c6d;
+  --brand-scale-800: #014e4e;
+  --brand-scale-900: #003636;
+  --brand-scale-950: #001d1d;
+  --brand-glow: #0e8a8a66;
+  --shadow-xs: 0px 1px 2px 0px #0b1b2b0f;
+  --shadow-sm: 0px 1px 2px 0px #0b1b2b0f, 0px 4px 12px 0px #0b1b2b0f;
+  --shadow-md: 0px 2px 6px 0px #0b1b2b0f, 0px 10px 28px -6px #0b1b2b1a;
+  --shadow-lg: 0px 4px 10px 0px #0b1b2b0f, 0px 16px 40px -8px #0b1b2b1a;
+  --shadow-xl: 0px 6px 16px 0px #0b1b2b0f, 0px 24px 64px -12px #0b1b2b29;
+  --shadow-2xl: 0px 8px 24px 0px #0b1b2b1a, 0px 32px 80px -16px #0b1b2b29;
+  --shadow-top: 0px -6px 24px 0px #0b1b2b1a;
+  --focus-default: 0px 0px 0px 2px #ffffff, 0px 0px 0px 4px #006c6d;
+  --focus-error: 0px 0px 0px 2px #ffffff, 0px 0px 0px 4px #bf1f29;
+  --focus-warning: 0px 0px 0px 2px #ffffff, 0px 0px 0px 4px #d97b00;
+  --focus-success: 0px 0px 0px 2px #ffffff, 0px 0px 0px 4px #0b8441;
+  --focus-neutral: 0px 0px 0px 2px #ffffff, 0px 0px 0px 4px #646f81;
+}
+[data-theme="grocery-dark"] {
+  --text-primary: #f1f4f8;
+  --text-secondary: #c9d1dc;
+  --text-tertiary: #a6b1c0;
+  --text-disabled: #4f5969;
+  --text-inverse: #0b1b2b;
+  --text-brand: #77b5b5;
+  --text-link: #77b5b5;
+  --text-link-hover: #98c7c6;
+  --text-success: #74d9a1;
+  --text-warning: #eeb382;
+  --text-error: #f58b91;
+  --text-highlight: #ffd466;
+  --text-highlight-strong: #ffc633;
+  --text-promo: #b9a4ff;
+  --icon-primary: #fafbfc;
+  --icon-secondary: #9aa5b4;
+  --icon-disabled: #5a677f;
+  --icon-inverse: #0b1b2b;
+  --icon-brand: #77b5b5;
+  --icon-brand-hover: #98c7c6;
+  --icon-success: #74d9a1;
+  --icon-warning: #e69a57;
+  --icon-error: #f58b91;
+  --icon-rating: #ffc633;
+  --icon-highlight: #ffd466;
+  --icon-promo: #b9a4ff;
+  --surface-page: #1c2333;
+  --surface-card: #252e3f;
+  --surface-raised: #2e3849;
+  --surface-sunken: #2e3849;
+  --surface-hover: #2e3849;
+  --surface-pressed: #333e51;
+  --surface-selected: #174852;
+  --surface-disabled: #2e3849;
+  --surface-inverse: #e8edf4;
+  --surface-brand: #006c6d;
+  --surface-brand-subtle: #174852;
+  --surface-success-subtle: #1c4636;
+  --surface-warning-subtle: #463628;
+  --surface-error-subtle: #55282f;
+  --surface-highlight-subtle: #4d3f1c;
+  --surface-promo-subtle: #3a2f68;
+  --surface-skeleton: #2e3849;
+  --surface-skeleton-shimmer: #ffffff29;
+  --surface-glass: #0000007a;
+  --surface-heat-1-subtle: #463628;
+  --surface-heat-2-subtle: #431204;
+  --surface-heat-3-subtle: #5d1500;
+  --surface-heat-4-subtle: #55282f;
+  --border-default: #414d63;
+  --border-subtle: #333e51;
+  --border-strong: #5a677f;
+  --border-disabled: #333e51;
+  --border-brand: #52a2a1;
+  --border-brand-strong: #006c6d;
+  --border-selected: #006c6d;
+  --border-focus: #77b5b5;
+  --border-success: #74b284;
+  --border-warning: #e69a57;
+  --border-error: #ef5a62;
+  --border-glass: #ffffff29;
+  --border-surface: #252e3f;
+  --action-primary: #006c6d;
+  --action-primary-hover: #014e4e;
+  --action-primary-pressed: #003636;
+  --action-secondary: #174852;
+  --action-secondary-hover: #16525b;
+  --action-neutral: #2e3849;
+  --action-neutral-hover: #333e51;
+  --action-disabled: #2e3849;
+  --status-info: #2c74ba;
+  --status-highlight: #ffc633;
+  --overlay-scrim: #000000a3;
+  --overlay-hover: #ffffff14;
+  --overlay-pressed: #ffffff29;
+  --partner-syriatel-subtle: #4e1b28;
+  --shadow-soft: #00000052;
+  --shadow-medium: #0000007a;
+  --shadow-strong: #000000a3;
+  --shadow-glow: #0e8a8a66;
+  --control-inactive: #5a677f;
+  --illustration-pattern: #52a2a1;
+  --illustration-pattern-warm: #6d3200;
+  --focus-ring: #77b5b5;
+  --focus-ring-error: #ef5a62;
+  --focus-ring-warning: #e69a57;
+  --focus-ring-success: #74b284;
+  --focus-ring-neutral: #a6b1c0;
+  --focus-gap: #252e3f;
+  --chart-1: #74aee4;
+  --chart-2: #77b5b5;
+  --chart-3: #ffc633;
+  --chart-4: #f18d72;
+  --chart-5: #9488f8;
+  --chart-6: #646f81;
+  --heat-1: #e69a57;
+  --heat-2: #f18d72;
+  --heat-3: #f4511e;
+  --heat-4: #e0313b;
+  --map-land: #1a1f29;
+  --map-mountain: #20242c;
+  --map-mountain-shade: #252a33;
+  --map-farmland: #1c241e;
+  --map-city-center: #22242a;
+  --map-old-city: #29271f;
+  --map-campus: #22212d;
+  --map-park: #1d2b21;
+  --map-water: #22405b;
+  --map-road-minor: #323a47;
+  --map-road-major: #3b4453;
+  --map-road-highway: #465062;
+  --map-label: #9aa4b4;
+  --map-label-district: #c0c8d6;
+  --map-label-old-city: #b09468;
+  --map-label-mountain: #a8987a;
+  --map-label-halo: #1a1f29;
+  --brand-primary: #006c6d;
+  --brand-primary-hover: #014e4e;
+  --brand-primary-pressed: #003636;
+  --brand-primary-on-dark: #006c6d;
+  --brand-primary-on-dark-hover: #014e4e;
+  --brand-identity: #0e8a8a;
+  --brand-identity-on-dark: #77b5b5;
+  --brand-text: #006c6d;
+  --brand-text-hover: #014e4e;
+  --brand-text-on-dark: #77b5b5;
+  --brand-text-on-dark-hover: #98c7c6;
+  --brand-subtle: #ebf7f6;
+  --brand-subtle-hover: #d3e9e8;
+  --brand-subtle-on-dark: #174852;
+  --brand-subtle-on-dark-hover: #16525b;
+  --brand-border: #b6d8d8;
+  --brand-border-on-dark: #52a2a1;
+  --brand-scale-50: #ebf7f6;
+  --brand-scale-100: #d3e9e8;
+  --brand-scale-200: #b6d8d8;
+  --brand-scale-300: #98c7c6;
+  --brand-scale-400: #77b5b5;
+  --brand-scale-500: #52a2a1;
+  --brand-scale-600: #0e8a8a;
+  --brand-scale-700: #006c6d;
+  --brand-scale-800: #014e4e;
+  --brand-scale-900: #003636;
+  --brand-scale-950: #001d1d;
+  --brand-glow: #0e8a8a66;
+  --shadow-xs: 0px 1px 2px 0px #00000052;
+  --shadow-sm: 0px 1px 2px 0px #00000052, 0px 4px 12px 0px #00000052;
+  --shadow-md: 0px 2px 6px 0px #00000052, 0px 10px 28px -6px #0000007a;
+  --shadow-lg: 0px 4px 10px 0px #00000052, 0px 16px 40px -8px #0000007a;
+  --shadow-xl: 0px 6px 16px 0px #00000052, 0px 24px 64px -12px #000000a3;
+  --shadow-2xl: 0px 8px 24px 0px #0000007a, 0px 32px 80px -16px #000000a3;
+  --shadow-top: 0px -6px 24px 0px #0000007a;
+  --focus-default: 0px 0px 0px 2px #252e3f, 0px 0px 0px 4px #77b5b5;
+  --focus-error: 0px 0px 0px 2px #252e3f, 0px 0px 0px 4px #ef5a62;
+  --focus-warning: 0px 0px 0px 2px #252e3f, 0px 0px 0px 4px #e69a57;
+  --focus-success: 0px 0px 0px 2px #252e3f, 0px 0px 0px 4px #74b284;
+  --focus-neutral: 0px 0px 0px 2px #252e3f, 0px 0px 0px 4px #a6b1c0;
+}
+[data-theme="gas-light"] {
+  --text-primary: #0b1b2b;
+  --text-secondary: #4f5969;
+  --text-tertiary: #646f81;
+  --text-disabled: #9aa5b4;
+  --text-inverse: #ffffff;
+  --text-brand: #1565d8;
+  --text-link: #1565d8;
+  --text-link-hover: #00388a;
+  --text-success: #086633;
+  --text-warning: #904900;
+  --text-error: #bf1f29;
+  --text-highlight: #8a5a00;
+  --text-highlight-strong: #f5b000;
+  --text-promo: #6334e3;
+  --icon-primary: #0b1b2b;
+  --icon-secondary: #646f81;
+  --icon-disabled: #c5cdd8;
+  --icon-inverse: #ffffff;
+  --icon-brand: #1565d8;
+  --icon-brand-hover: #00388a;
+  --icon-success: #0b8441;
+  --icon-warning: #b46100;
+  --icon-error: #bf1f29;
+  --icon-rating: #f5b000;
+  --icon-highlight: #8a5a00;
+  --icon-promo: #6334e3;
+  --surface-page: #ffffff;
+  --surface-card: #ffffff;
+  --surface-raised: #ffffff;
+  --surface-sunken: #ebeff4;
+  --surface-hover: #f4f6f9;
+  --surface-pressed: #ebeff4;
+  --surface-selected: #eaf2fd;
+  --surface-disabled: #ebeff4;
+  --surface-inverse: #0b1b2b;
+  --surface-brand: #1565d8;
+  --surface-brand-subtle: #eaf2fd;
+  --surface-success-subtle: #ebfaf1;
+  --surface-warning-subtle: #fff5ec;
+  --surface-error-subtle: #fcebea;
+  --surface-highlight-subtle: #fff8e6;
+  --surface-promo-subtle: #f3f0ff;
+  --surface-skeleton: #ebeff4;
+  --surface-skeleton-shimmer: #ffffff9e;
+  --surface-glass: #ffffff9e;
+  --surface-heat-1-subtle: #fbe0ca;
+  --surface-heat-2-subtle: #feeee9;
+  --surface-heat-3-subtle: #feddd3;
+  --surface-heat-4-subtle: #fed6d2;
+  --border-default: #dde3ea;
+  --border-subtle: #ebeff4;
+  --border-strong: #c5cdd8;
+  --border-disabled: #dde3ea;
+  --border-brand: #b1cefc;
+  --border-brand-strong: #1565d8;
+  --border-selected: #1565d8;
+  --border-focus: #1565d8;
+  --border-success: #0b8441;
+  --border-warning: #d97b00;
+  --border-error: #bf1f29;
+  --border-glass: #ffffff9e;
+  --border-surface: #ffffff;
+  --action-primary: #1565d8;
+  --action-primary-hover: #054eb0;
+  --action-primary-pressed: #00388a;
+  --action-secondary: #eaf2fd;
+  --action-secondary-hover: #d0e3ff;
+  --action-neutral: #ebeff4;
+  --action-neutral-hover: #dde3ea;
+  --action-disabled: #dde3ea;
+  --status-info: #005baa;
+  --status-highlight: #f5b000;
+  --overlay-scrim: #00000047;
+  --overlay-hover: #00000014;
+  --overlay-pressed: #00000033;
+  --partner-syriatel-subtle: #fff1ed;
+  --shadow-soft: #0b1b2b0f;
+  --shadow-medium: #0b1b2b1a;
+  --shadow-strong: #0b1b2b29;
+  --shadow-glow: #1565d866;
+  --control-inactive: #c5cdd8;
+  --illustration-pattern: #b1cefc;
+  --illustration-pattern-warm: #f5caa7;
+  --focus-ring: #1565d8;
+  --focus-ring-error: #bf1f29;
+  --focus-ring-warning: #d97b00;
+  --focus-ring-success: #0b8441;
+  --focus-ring-neutral: #646f81;
+  --focus-gap: #ffffff;
+  --chart-1: #005baa;
+  --chart-2: #0e8a8a;
+  --chart-3: #f5b000;
+  --chart-4: #f4511e;
+  --chart-5: #7c67f0;
+  --chart-6: #9aa5b4;
+  --heat-1: #d97b00;
+  --heat-2: #f4511e;
+  --heat-3: #d03d08;
+  --heat-4: #bf1f29;
+  --map-land: #f2f1ee;
+  --map-mountain: #e9e5d9;
+  --map-mountain-shade: #e1dccb;
+  --map-farmland: #e3ecd6;
+  --map-city-center: #f5eed9;
+  --map-old-city: #efe3c4;
+  --map-campus: #ebe7f2;
+  --map-park: #cde7c6;
+  --map-water: #a8d2f3;
+  --map-road-minor: #d3d9e0;
+  --map-road-major: #c9d0d9;
+  --map-road-highway: #c0c9d3;
+  --map-label: #5f6672;
+  --map-label-district: #454d5b;
+  --map-label-old-city: #8b6a36;
+  --map-label-mountain: #8a7650;
+  --map-label-halo: #f2f1ee;
+  --brand-primary: #1565d8;
+  --brand-primary-hover: #054eb0;
+  --brand-primary-pressed: #00388a;
+  --brand-primary-on-dark: #1565d8;
+  --brand-primary-on-dark-hover: #054eb0;
+  --brand-identity: #1565d8;
+  --brand-identity-on-dark: #6fa1ef;
+  --brand-text: #1565d8;
+  --brand-text-hover: #00388a;
+  --brand-text-on-dark: #6fa1ef;
+  --brand-text-on-dark-hover: #90b8f6;
+  --brand-subtle: #eaf2fd;
+  --brand-subtle-hover: #d0e3ff;
+  --brand-subtle-on-dark: #193b6e;
+  --brand-subtle-on-dark-hover: #19417f;
+  --brand-border: #b1cefc;
+  --brand-border-on-dark: #4a87e6;
+  --brand-scale-50: #eaf2fd;
+  --brand-scale-100: #d0e3ff;
+  --brand-scale-200: #b1cefc;
+  --brand-scale-300: #90b8f6;
+  --brand-scale-400: #6fa1ef;
+  --brand-scale-500: #4a87e6;
+  --brand-scale-600: #1565d8;
+  --brand-scale-700: #054eb0;
+  --brand-scale-800: #00388a;
+  --brand-scale-900: #002366;
+  --brand-scale-950: #000f44;
+  --brand-glow: #1565d866;
+  --shadow-xs: 0px 1px 2px 0px #0b1b2b0f;
+  --shadow-sm: 0px 1px 2px 0px #0b1b2b0f, 0px 4px 12px 0px #0b1b2b0f;
+  --shadow-md: 0px 2px 6px 0px #0b1b2b0f, 0px 10px 28px -6px #0b1b2b1a;
+  --shadow-lg: 0px 4px 10px 0px #0b1b2b0f, 0px 16px 40px -8px #0b1b2b1a;
+  --shadow-xl: 0px 6px 16px 0px #0b1b2b0f, 0px 24px 64px -12px #0b1b2b29;
+  --shadow-2xl: 0px 8px 24px 0px #0b1b2b1a, 0px 32px 80px -16px #0b1b2b29;
+  --shadow-top: 0px -6px 24px 0px #0b1b2b1a;
+  --focus-default: 0px 0px 0px 2px #ffffff, 0px 0px 0px 4px #1565d8;
+  --focus-error: 0px 0px 0px 2px #ffffff, 0px 0px 0px 4px #bf1f29;
+  --focus-warning: 0px 0px 0px 2px #ffffff, 0px 0px 0px 4px #d97b00;
+  --focus-success: 0px 0px 0px 2px #ffffff, 0px 0px 0px 4px #0b8441;
+  --focus-neutral: 0px 0px 0px 2px #ffffff, 0px 0px 0px 4px #646f81;
+}
+[data-theme="gas-dark"] {
+  --text-primary: #f1f4f8;
+  --text-secondary: #c9d1dc;
+  --text-tertiary: #a6b1c0;
+  --text-disabled: #4f5969;
+  --text-inverse: #0b1b2b;
+  --text-brand: #6fa1ef;
+  --text-link: #6fa1ef;
+  --text-link-hover: #90b8f6;
+  --text-success: #74d9a1;
+  --text-warning: #eeb382;
+  --text-error: #f58b91;
+  --text-highlight: #ffd466;
+  --text-highlight-strong: #ffc633;
+  --text-promo: #b9a4ff;
+  --icon-primary: #fafbfc;
+  --icon-secondary: #9aa5b4;
+  --icon-disabled: #5a677f;
+  --icon-inverse: #0b1b2b;
+  --icon-brand: #6fa1ef;
+  --icon-brand-hover: #90b8f6;
+  --icon-success: #74d9a1;
+  --icon-warning: #e69a57;
+  --icon-error: #f58b91;
+  --icon-rating: #ffc633;
+  --icon-highlight: #ffd466;
+  --icon-promo: #b9a4ff;
+  --surface-page: #1c2333;
+  --surface-card: #252e3f;
+  --surface-raised: #2e3849;
+  --surface-sunken: #2e3849;
+  --surface-hover: #2e3849;
+  --surface-pressed: #333e51;
+  --surface-selected: #193b6e;
+  --surface-disabled: #2e3849;
+  --surface-inverse: #e8edf4;
+  --surface-brand: #1565d8;
+  --surface-brand-subtle: #193b6e;
+  --surface-success-subtle: #1c4636;
+  --surface-warning-subtle: #463628;
+  --surface-error-subtle: #55282f;
+  --surface-highlight-subtle: #4d3f1c;
+  --surface-promo-subtle: #3a2f68;
+  --surface-skeleton: #2e3849;
+  --surface-skeleton-shimmer: #ffffff29;
+  --surface-glass: #0000007a;
+  --surface-heat-1-subtle: #463628;
+  --surface-heat-2-subtle: #431204;
+  --surface-heat-3-subtle: #5d1500;
+  --surface-heat-4-subtle: #55282f;
+  --border-default: #414d63;
+  --border-subtle: #333e51;
+  --border-strong: #5a677f;
+  --border-disabled: #333e51;
+  --border-brand: #4a87e6;
+  --border-brand-strong: #1565d8;
+  --border-selected: #1565d8;
+  --border-focus: #6fa1ef;
+  --border-success: #74b284;
+  --border-warning: #e69a57;
+  --border-error: #ef5a62;
+  --border-glass: #ffffff29;
+  --border-surface: #252e3f;
+  --action-primary: #1565d8;
+  --action-primary-hover: #054eb0;
+  --action-primary-pressed: #00388a;
+  --action-secondary: #193b6e;
+  --action-secondary-hover: #19417f;
+  --action-neutral: #2e3849;
+  --action-neutral-hover: #333e51;
+  --action-disabled: #2e3849;
+  --status-info: #2c74ba;
+  --status-highlight: #ffc633;
+  --overlay-scrim: #000000a3;
+  --overlay-hover: #ffffff14;
+  --overlay-pressed: #ffffff29;
+  --partner-syriatel-subtle: #4e1b28;
+  --shadow-soft: #00000052;
+  --shadow-medium: #0000007a;
+  --shadow-strong: #000000a3;
+  --shadow-glow: #1565d866;
+  --control-inactive: #5a677f;
+  --illustration-pattern: #4a87e6;
+  --illustration-pattern-warm: #6d3200;
+  --focus-ring: #6fa1ef;
+  --focus-ring-error: #ef5a62;
+  --focus-ring-warning: #e69a57;
+  --focus-ring-success: #74b284;
+  --focus-ring-neutral: #a6b1c0;
+  --focus-gap: #252e3f;
+  --chart-1: #74aee4;
+  --chart-2: #77b5b5;
+  --chart-3: #ffc633;
+  --chart-4: #f18d72;
+  --chart-5: #9488f8;
+  --chart-6: #646f81;
+  --heat-1: #e69a57;
+  --heat-2: #f18d72;
+  --heat-3: #f4511e;
+  --heat-4: #e0313b;
+  --map-land: #1a1f29;
+  --map-mountain: #20242c;
+  --map-mountain-shade: #252a33;
+  --map-farmland: #1c241e;
+  --map-city-center: #22242a;
+  --map-old-city: #29271f;
+  --map-campus: #22212d;
+  --map-park: #1d2b21;
+  --map-water: #22405b;
+  --map-road-minor: #323a47;
+  --map-road-major: #3b4453;
+  --map-road-highway: #465062;
+  --map-label: #9aa4b4;
+  --map-label-district: #c0c8d6;
+  --map-label-old-city: #b09468;
+  --map-label-mountain: #a8987a;
+  --map-label-halo: #1a1f29;
+  --brand-primary: #1565d8;
+  --brand-primary-hover: #054eb0;
+  --brand-primary-pressed: #00388a;
+  --brand-primary-on-dark: #1565d8;
+  --brand-primary-on-dark-hover: #054eb0;
+  --brand-identity: #1565d8;
+  --brand-identity-on-dark: #6fa1ef;
+  --brand-text: #1565d8;
+  --brand-text-hover: #00388a;
+  --brand-text-on-dark: #6fa1ef;
+  --brand-text-on-dark-hover: #90b8f6;
+  --brand-subtle: #eaf2fd;
+  --brand-subtle-hover: #d0e3ff;
+  --brand-subtle-on-dark: #193b6e;
+  --brand-subtle-on-dark-hover: #19417f;
+  --brand-border: #b1cefc;
+  --brand-border-on-dark: #4a87e6;
+  --brand-scale-50: #eaf2fd;
+  --brand-scale-100: #d0e3ff;
+  --brand-scale-200: #b1cefc;
+  --brand-scale-300: #90b8f6;
+  --brand-scale-400: #6fa1ef;
+  --brand-scale-500: #4a87e6;
+  --brand-scale-600: #1565d8;
+  --brand-scale-700: #054eb0;
+  --brand-scale-800: #00388a;
+  --brand-scale-900: #002366;
+  --brand-scale-950: #000f44;
+  --brand-glow: #1565d866;
+  --shadow-xs: 0px 1px 2px 0px #00000052;
+  --shadow-sm: 0px 1px 2px 0px #00000052, 0px 4px 12px 0px #00000052;
+  --shadow-md: 0px 2px 6px 0px #00000052, 0px 10px 28px -6px #0000007a;
+  --shadow-lg: 0px 4px 10px 0px #00000052, 0px 16px 40px -8px #0000007a;
+  --shadow-xl: 0px 6px 16px 0px #00000052, 0px 24px 64px -12px #000000a3;
+  --shadow-2xl: 0px 8px 24px 0px #0000007a, 0px 32px 80px -16px #000000a3;
+  --shadow-top: 0px -6px 24px 0px #0000007a;
+  --focus-default: 0px 0px 0px 2px #252e3f, 0px 0px 0px 4px #6fa1ef;
+  --focus-error: 0px 0px 0px 2px #252e3f, 0px 0px 0px 4px #ef5a62;
+  --focus-warning: 0px 0px 0px 2px #252e3f, 0px 0px 0px 4px #e69a57;
+  --focus-success: 0px 0px 0px 2px #252e3f, 0px 0px 0px 4px #74b284;
+  --focus-neutral: 0px 0px 0px 2px #252e3f, 0px 0px 0px 4px #a6b1c0;
+}
+:root {
+  --space-0: 0px; /* 0px. App and web (4 and 8 grid). */
+  --space-2: 2px; /* 2px. Small details only (app). */
+  --space-4: 4px; /* 4px. App only (4 grid). */
+  --space-6: 6px; /* 6px. Small details only (app). */
+  --space-8: 8px; /* 8px. App and web (4 and 8 grid). */
+  --space-12: 12px; /* 12px. App only (4 grid). */
+  --space-16: 16px; /* 16px. App and web (4 and 8 grid). */
+  --space-20: 20px; /* 20px. App only (4 grid). */
+  --space-24: 24px; /* 24px. App and web (4 and 8 grid). */
+  --space-32: 32px; /* 32px. App and web (4 and 8 grid). */
+  --space-40: 40px; /* 40px. App and web (4 and 8 grid). */
+  --space-48: 48px; /* 48px. App and web (4 and 8 grid). */
+  --space-56: 56px; /* 56px. App and web (4 and 8 grid). */
+  --space-64: 64px; /* 64px. App and web (4 and 8 grid). */
+  --space-80: 80px; /* 80px. App and web (4 and 8 grid). */
+  --space-96: 96px; /* 96px. App and web (4 and 8 grid). */
+  --space-128: 128px; /* 128px. App and web (4 and 8 grid). */
+  --space-160: 160px; /* 160px. Web XL only (8 grid). */
+  --layout-screen-padding: 16px; /* Left and right padding of a screen. Mobile (up to 1023px): space-16. Desktop: layout-screen-padding-desktop. XL (1920+): layout-screen-padding-xl. */
+  --layout-section-gap: 24px; /* Between sections on a screen. Mobile (up to 1023px): space-24. Desktop: layout-section-gap-desktop. XL (1920+): layout-section-gap-xl. */
+  --layout-card-padding: 16px; /* Inside cards and sheets. Mobile (up to 1023px): space-16. Desktop: layout-card-padding-desktop. XL (1920+): layout-card-padding-xl. */
+  --layout-card-gap: 12px; /* Between cards in a list or grid. Mobile (up to 1023px): space-12. Desktop: layout-card-gap-desktop. XL (1920+): layout-card-gap-xl. */
+  --layout-list-item-padding: 12px; /* Inside list rows. Mobile (up to 1023px): space-12. Desktop: layout-list-item-padding-desktop. XL (1920+): layout-list-item-padding-xl. */
+  --layout-stack-gap: 4px; /* Between a title and its subtitle. Mobile (up to 1023px): space-4. Desktop: layout-stack-gap-desktop. XL (1920+): layout-stack-gap-xl. */
+  --layout-inline-gap: 8px; /* Between an icon and its text. Mobile (up to 1023px): space-8. Desktop: layout-inline-gap-desktop. XL (1920+): layout-inline-gap-xl. */
+  --layout-button-padding-x: 16px; /* Left and right padding of buttons. Mobile (up to 1023px): space-16. Desktop: layout-button-padding-x-desktop. XL (1920+): layout-button-padding-x-xl. */
+  --layout-grid-gutter: 16px; /* Between grid columns. Mobile (up to 1023px): space-16. Desktop: layout-grid-gutter-desktop. XL (1920+): layout-grid-gutter-xl. */
+  --layout-grid-margin: 16px; /* Outer margin of the page grid. Mobile (up to 1023px): space-16. Desktop: layout-grid-margin-desktop. XL (1920+): layout-grid-margin-xl. */
+  --layout-screen-padding-desktop: 32px; /* Left and right padding of a screen. Desktop (1024px and up): space-32. */
+  --layout-section-gap-desktop: 48px; /* Between sections on a screen. Desktop (1024px and up): space-48. */
+  --layout-card-padding-desktop: 24px; /* Inside cards and sheets. Desktop (1024px and up): space-24. */
+  --layout-card-gap-desktop: 24px; /* Between cards in a list or grid. Desktop (1024px and up): space-24. */
+  --layout-list-item-padding-desktop: 16px; /* Inside list rows. Desktop (1024px and up): space-16. */
+  --layout-stack-gap-desktop: 8px; /* Between a title and its subtitle. Desktop (1024px and up): space-8. */
+  --layout-inline-gap-desktop: 8px; /* Between an icon and its text. Desktop (1024px and up): space-8. */
+  --layout-button-padding-x-desktop: 24px; /* Left and right padding of buttons. Desktop (1024px and up): space-24. */
+  --layout-grid-gutter-desktop: 24px; /* Between grid columns. Desktop (1024px and up): space-24. */
+  --layout-grid-margin-desktop: 80px; /* Outer margin of the page grid. Desktop (1024px and up): space-80. */
+  --layout-screen-padding-xl: 32px; /* Left and right padding of a screen. XL screens (1920 and up): space-32. */
+  --layout-section-gap-xl: 64px; /* Between sections on a screen. XL screens (1920 and up): space-64. */
+  --layout-card-padding-xl: 24px; /* Inside cards and sheets. XL screens (1920 and up): space-24. */
+  --layout-card-gap-xl: 24px; /* Between cards in a list or grid. XL screens (1920 and up): space-24. */
+  --layout-list-item-padding-xl: 16px; /* Inside list rows. XL screens (1920 and up): space-16. */
+  --layout-stack-gap-xl: 8px; /* Between a title and its subtitle. XL screens (1920 and up): space-8. */
+  --layout-inline-gap-xl: 8px; /* Between an icon and its text. XL screens (1920 and up): space-8. */
+  --layout-button-padding-x-xl: 24px; /* Left and right padding of buttons. XL screens (1920 and up): space-24. */
+  --layout-grid-gutter-xl: 32px; /* Between grid columns. XL screens (1920 and up): space-32. */
+  --layout-grid-margin-xl: 160px; /* Outer margin of the page grid. XL screens (1920 and up): space-160. */
+  --radius-none: 0px; /* 0px. Square corners. */
+  --radius-xs: 4px; /* 4px. Tags. */
+  --radius-sm: 8px; /* 8px. Thumbnails, small controls. */
+  --radius-md: 12px; /* 12px. Buttons, inputs, cards. */
+  --radius-lg: 16px; /* 16px. Phone dialogs. */
+  --radius-xl: 20px; /* 20px. */
+  --radius-2xl: 24px; /* 24px. Sheets, desktop dialogs. */
+  --radius-3xl: 32px; /* 32px. */
+  --radius-full: 999px; /* Fully round (999). Chips, badges, avatars. */
+  --radius-button: 12px; /* Buttons. radius-md on every screen. */
+  --radius-input: 12px; /* Inputs and search fields. radius-md. */
+  --radius-card: 12px; /* Cards. 12 everywhere, the old 10 becomes 12. radius-md. */
+  --radius-thumbnail: 8px; /* Product and store images. radius-sm. */
+  --radius-dialog: 16px; /* Dialogs and popups on mobile: radius-lg. Desktop and XL: radius-dialog-desktop. */
+  --radius-dialog-desktop: 24px; /* Dialogs and popups on desktop and XL: radius-2xl. */
+  --radius-sheet: 24px; /* Top corners of bottom sheets. radius-2xl. */
+  --radius-chip: 999px; /* Chips, status badges and counters (radius-full). Tags use radius-xs. */
+  --radius-avatar: 999px; /* Avatars and round icons. radius-full. */
+  --size-2: 2px; /* Width and height of 2. */
+  --size-4: 4px; /* Width and height of 4. */
+  --size-6: 6px; /* Width and height of 6. */
+  --size-8: 8px; /* Width and height of 8. */
+  --size-12: 12px; /* Width and height of 12. */
+  --size-16: 16px; /* Width and height of 16. */
+  --size-20: 20px; /* Width and height of 20. */
+  --size-24: 24px; /* Width and height of 24. */
+  --size-32: 32px; /* Width and height of 32. */
+  --size-40: 40px; /* Width and height of 40. */
+  --size-48: 48px; /* Width and height of 48. */
+  --size-56: 56px; /* Width and height of 56. */
+  --size-64: 64px; /* Width and height of 64. */
+  --size-80: 80px; /* Width and height of 80. */
+  --size-96: 96px; /* Width and height of 96. */
+  --size-128: 128px; /* Width and height of 128. */
+  --size-160: 160px; /* Width and height of 160. */
+  --icon-size-xs: 12px; /* 12px. Tiny marks inside dense text, badges and tags. */
+  --icon-size-sm: 16px; /* 16px. Inside small buttons, chips, inputs and list meta. */
+  --icon-size-md: 20px; /* 20px. Default inside buttons, inputs and list rows. */
+  --icon-size-lg: 24px; /* 24px. Standalone icons, app bars, tab bars. The base size. */
+  --icon-size-xl: 32px; /* 32px. Feature and empty-state icons, category tiles. */
+  --icon-size-2xl: 40px; /* 40px. Large icon. */
+  --dialog-sm: 320px; /* Modal width. Phone dialogs. */
+  --dialog-md: 460px; /* Modal width. Desktop confirm. */
+  --dialog-lg: 560px; /* Modal width. Desktop form. */
+  --dialog-xl: 640px; /* Modal width. Large desktop content. */
+  --grid-columns: 4; /* Columns of the page grid on mobile. Tablet uses 8 (grid style only). Desktop and XL: grid-columns-desktop. */
+  --grid-columns-desktop: 12; /* Columns of the page grid on desktop and XL. */
+  --content-max-width: 390px; /* Widest the page content grows on mobile. */
+  --content-max-width-desktop: 1280px; /* Widest the page content grows on desktop, centered. */
+  --content-max-width-xl: 1600px; /* Widest the page content grows on XL screens, centered. */
+  --blur-xs: 4px; /* 4px. Bars over maps and photos. Background blur (Blur/xs) or layer blur (Blur/Layer/xs). */
+  --blur-sm: 8px; /* 8px. Light glass. */
+  --blur-md: 12px; /* 12px. Glass panels; pair with surface-glass and border-glass. */
+  --blur-lg: 16px; /* 16px. Strong glass. */
+  --blur-xl: 24px; /* 24px. Behind dialogs. */
+  --blur-2xl: 40px; /* 40px. Large web backgrounds. */
+  --font-ar: Tajawal, 'Noto Kufi Arabic', system-ui, sans-serif;
+  --font-en: Outfit, system-ui, sans-serif;
+  --font-num: Outfit, system-ui, sans-serif;
+  --text-ar-display-2xl: 900 48px/60px var(--font-ar); /* Marketing and web heroes. Mobile, Arabic (Tajawal). */
+  --text-ar-display-xl: 900 40px/52px var(--font-ar); /* Marketing and web heroes. Mobile, Arabic (Tajawal). */
+  --text-ar-display-l: 800 36px/48px var(--font-ar); /* Onboarding and empty-state heroes. Mobile, Arabic (Tajawal). */
+  --text-ar-heading-h1: 800 32px/44px var(--font-ar); /* Hero titles. Mobile, Arabic (Tajawal). */
+  --text-ar-heading-h2: 800 28px/40px var(--font-ar); /* Page titles. Mobile, Arabic (Tajawal). */
+  --text-ar-heading-h3: 700 24px/36px var(--font-ar); /* Large section titles and sheets. Mobile, Arabic (Tajawal). */
+  --text-ar-heading-h4: 700 20px/28px var(--font-ar); /* Section titles. Mobile, Arabic (Tajawal). */
+  --text-ar-heading-h5: 800 18px/28px var(--font-ar); /* App bar and screen titles. Mobile, Arabic (Tajawal). */
+  --text-ar-heading-h6: 800 16px/24px var(--font-ar); /* Small section titles. Mobile, Arabic (Tajawal). */
+  --text-ar-title-l: 700 18px/28px var(--font-ar); /* Card and sheet titles. Mobile, Arabic (Tajawal). */
+  --text-ar-title-m: 700 16px/24px var(--font-ar); /* List item titles. Mobile, Arabic (Tajawal). */
+  --text-ar-title-s: 700 14px/20px var(--font-ar); /* Small card titles. Mobile, Arabic (Tajawal). */
+  --text-ar-body-l: 400 16px/28px var(--font-ar); /* Long reading text. Mobile, Arabic (Tajawal). */
+  --text-ar-body-m: 400 14px/24px var(--font-ar); /* Default text. The default for everything. Mobile, Arabic (Tajawal). */
+  --text-ar-body-s: 400 12px/20px var(--font-ar); /* Secondary text and descriptions. Mobile, Arabic (Tajawal). */
+  --text-ar-label-l: 700 16px/24px var(--font-ar); /* Large buttons. Mobile, Arabic (Tajawal). */
+  --text-ar-label-m: 700 14px/20px var(--font-ar); /* Buttons and tabs. Mobile, Arabic (Tajawal). */
+  --text-ar-label-s: 500 12px/16px var(--font-ar); /* Chips, tags and small buttons. Mobile, Arabic (Tajawal). */
+  --text-ar-caption: 500 11px/16px var(--font-ar); /* Hints, timestamps and helper text. Mobile, Arabic (Tajawal). */
+  --text-ar-footnote: 400 11px/16px var(--font-ar); /* Legal text, terms and small print. Mobile, Arabic (Tajawal). */
+  --text-ar-overline: 700 11px/16px var(--font-ar); /* Section eyebrows. Uppercase in English. Mobile, Arabic (Tajawal). */
+  --text-en-display-2xl: 800 48px/60px var(--font-en); /* Marketing and web heroes. Mobile, English (Outfit, one weight lighter). */
+  --text-en-display-xl: 800 40px/52px var(--font-en); /* Marketing and web heroes. Mobile, English (Outfit, one weight lighter). */
+  --text-en-display-l: 700 36px/48px var(--font-en); /* Onboarding and empty-state heroes. Mobile, English (Outfit, one weight lighter). */
+  --text-en-heading-h1: 700 32px/44px var(--font-en); /* Hero titles. Mobile, English (Outfit, one weight lighter). */
+  --text-en-heading-h2: 700 28px/40px var(--font-en); /* Page titles. Mobile, English (Outfit, one weight lighter). */
+  --text-en-heading-h3: 600 24px/36px var(--font-en); /* Large section titles and sheets. Mobile, English (Outfit, one weight lighter). */
+  --text-en-heading-h4: 600 20px/28px var(--font-en); /* Section titles. Mobile, English (Outfit, one weight lighter). */
+  --text-en-heading-h5: 700 18px/28px var(--font-en); /* App bar and screen titles. Mobile, English (Outfit, one weight lighter). */
+  --text-en-heading-h6: 700 16px/24px var(--font-en); /* Small section titles. Mobile, English (Outfit, one weight lighter). */
+  --text-en-title-l: 600 18px/28px var(--font-en); /* Card and sheet titles. Mobile, English (Outfit, one weight lighter). */
+  --text-en-title-m: 600 16px/24px var(--font-en); /* List item titles. Mobile, English (Outfit, one weight lighter). */
+  --text-en-title-s: 600 14px/20px var(--font-en); /* Small card titles. Mobile, English (Outfit, one weight lighter). */
+  --text-en-body-l: 400 16px/28px var(--font-en); /* Long reading text. Mobile, English (Outfit, one weight lighter). */
+  --text-en-body-m: 400 14px/24px var(--font-en); /* Default text. The default for everything. Mobile, English (Outfit, one weight lighter). */
+  --text-en-body-s: 400 12px/20px var(--font-en); /* Secondary text and descriptions. Mobile, English (Outfit, one weight lighter). */
+  --text-en-label-l: 600 16px/24px var(--font-en); /* Large buttons. Mobile, English (Outfit, one weight lighter). */
+  --text-en-label-m: 600 14px/20px var(--font-en); /* Buttons and tabs. Mobile, English (Outfit, one weight lighter). */
+  --text-en-label-s: 500 12px/16px var(--font-en); /* Chips, tags and small buttons. Mobile, English (Outfit, one weight lighter). */
+  --text-en-caption: 500 11px/16px var(--font-en); /* Hints, timestamps and helper text. Mobile, English (Outfit, one weight lighter). */
+  --text-en-footnote: 400 11px/16px var(--font-en); /* Legal text, terms and small print. Mobile, English (Outfit, one weight lighter). */
+  --text-en-overline: 600 11px/16px var(--font-en); /* Section eyebrows. Uppercase in English. Mobile, English (Outfit, one weight lighter). */
+  --text-ar-desktop-display-2xl: 900 72px/92px var(--font-ar); /* Marketing and web heroes. Desktop (1024px and up), Arabic. */
+  --text-ar-desktop-display-xl: 900 56px/72px var(--font-ar); /* Marketing and web heroes. Desktop (1024px and up), Arabic. */
+  --text-ar-desktop-display-l: 800 48px/64px var(--font-ar); /* Onboarding and empty-state heroes. Desktop (1024px and up), Arabic. */
+  --text-ar-desktop-heading-h1: 800 48px/64px var(--font-ar); /* Hero titles. Desktop (1024px and up), Arabic. */
+  --text-ar-desktop-heading-h2: 800 40px/52px var(--font-ar); /* Page titles. Desktop (1024px and up), Arabic. */
+  --text-ar-desktop-heading-h3: 700 32px/44px var(--font-ar); /* Large section titles and sheets. Desktop (1024px and up), Arabic. */
+  --text-ar-desktop-heading-h4: 700 24px/32px var(--font-ar); /* Section titles. Desktop (1024px and up), Arabic. */
+  --text-ar-desktop-heading-h5: 800 20px/28px var(--font-ar); /* App bar and screen titles. Desktop (1024px and up), Arabic. */
+  --text-ar-desktop-heading-h6: 800 18px/28px var(--font-ar); /* Small section titles. Desktop (1024px and up), Arabic. */
+  --text-ar-desktop-body-l: 400 18px/32px var(--font-ar); /* Long reading text. Desktop (1024px and up), Arabic. */
+  --text-ar-desktop-body-m: 400 16px/28px var(--font-ar); /* Default text. The default for everything. Desktop (1024px and up), Arabic. */
+  --text-ar-desktop-body-s: 400 14px/24px var(--font-ar); /* Secondary text and descriptions. Desktop (1024px and up), Arabic. */
+  --text-en-desktop-display-2xl: 800 72px/92px var(--font-en); /* Marketing and web heroes. Desktop (1024px and up), English. */
+  --text-en-desktop-display-xl: 800 56px/72px var(--font-en); /* Marketing and web heroes. Desktop (1024px and up), English. */
+  --text-en-desktop-display-l: 700 48px/64px var(--font-en); /* Onboarding and empty-state heroes. Desktop (1024px and up), English. */
+  --text-en-desktop-heading-h1: 700 48px/64px var(--font-en); /* Hero titles. Desktop (1024px and up), English. */
+  --text-en-desktop-heading-h2: 700 40px/52px var(--font-en); /* Page titles. Desktop (1024px and up), English. */
+  --text-en-desktop-heading-h3: 600 32px/44px var(--font-en); /* Large section titles and sheets. Desktop (1024px and up), English. */
+  --text-en-desktop-heading-h4: 600 24px/32px var(--font-en); /* Section titles. Desktop (1024px and up), English. */
+  --text-en-desktop-heading-h5: 700 20px/28px var(--font-en); /* App bar and screen titles. Desktop (1024px and up), English. */
+  --text-en-desktop-heading-h6: 700 18px/28px var(--font-en); /* Small section titles. Desktop (1024px and up), English. */
+  --text-en-desktop-body-l: 400 18px/32px var(--font-en); /* Long reading text. Desktop (1024px and up), English. */
+  --text-en-desktop-body-m: 400 16px/28px var(--font-en); /* Default text. The default for everything. Desktop (1024px and up), English. */
+  --text-en-desktop-body-s: 400 14px/24px var(--font-en); /* Secondary text and descriptions. Desktop (1024px and up), English. */
+  --text-number-display: 700 40px/48px var(--font-num); /* Hero numbers: balances, big stats. Outfit in every language. The currency sign stays in Tajawal at the same size. */
+  --text-number-xl: 700 32px/40px var(--font-num); /* Large amounts. Outfit in every language. The currency sign stays in Tajawal at the same size. */
+  --text-number-l: 700 24px/32px var(--font-num); /* Totals and prices in summaries. Outfit in every language. The currency sign stays in Tajawal at the same size. */
+  --text-number-m: 600 20px/28px var(--font-num); /* Prices on cards. Outfit in every language. The currency sign stays in Tajawal at the same size. */
+  --text-number-s: 600 16px/24px var(--font-num); /* Prices in lists. Outfit in every language. The currency sign stays in Tajawal at the same size. */
+  --text-number-xs: 600 14px/20px var(--font-num); /* Small prices and counters. Outfit in every language. The currency sign stays in Tajawal at the same size. */
+  --text-number-2xs: 500 12px/16px var(--font-num); /* Tiny counters and ratings. Outfit in every language. The currency sign stays in Tajawal at the same size. */
+  --text-number-desktop-display: 700 56px/64px var(--font-num); /* Hero numbers: balances, big stats. Desktop (1024px and up). */
+  --text-number-desktop-xl: 700 40px/48px var(--font-num); /* Large amounts. Desktop (1024px and up). */
+  --text-number-desktop-l: 700 32px/40px var(--font-num); /* Totals and prices in summaries. Desktop (1024px and up). */
+  --text-number-desktop-m: 600 24px/32px var(--font-num); /* Prices on cards. Desktop (1024px and up). */
+}
+.ar-display-2xl {
+  font-family: var(--font-ar);
+  font-size: 48px;
+  line-height: 60px;
+  font-weight: 900;
+  letter-spacing: -1px;
+}
+.ar-display-xl {
+  font-family: var(--font-ar);
+  font-size: 40px;
+  line-height: 52px;
+  font-weight: 900;
+  letter-spacing: -0.5px;
+}
+.ar-display-l {
+  font-family: var(--font-ar);
+  font-size: 36px;
+  line-height: 48px;
+  font-weight: 800;
+  letter-spacing: -0.25px;
+}
+.ar-heading-h1 {
+  font-family: var(--font-ar);
+  font-size: 32px;
+  line-height: 44px;
+  font-weight: 800;
+  letter-spacing: 0;
+}
+.ar-heading-h2 {
+  font-family: var(--font-ar);
+  font-size: 28px;
+  line-height: 40px;
+  font-weight: 800;
+  letter-spacing: 0;
+}
+.ar-heading-h3 {
+  font-family: var(--font-ar);
+  font-size: 24px;
+  line-height: 36px;
+  font-weight: 700;
+  letter-spacing: 0;
+}
+.ar-heading-h4 {
+  font-family: var(--font-ar);
+  font-size: 20px;
+  line-height: 28px;
+  font-weight: 700;
+  letter-spacing: 0;
+}
+.ar-heading-h5 {
+  font-family: var(--font-ar);
+  font-size: 18px;
+  line-height: 28px;
+  font-weight: 800;
+  letter-spacing: 0;
+}
+.ar-heading-h6 {
+  font-family: var(--font-ar);
+  font-size: 16px;
+  line-height: 24px;
+  font-weight: 800;
+  letter-spacing: 0;
+}
+.ar-title-l {
+  font-family: var(--font-ar);
+  font-size: 18px;
+  line-height: 28px;
+  font-weight: 700;
+  letter-spacing: 0;
+}
+.ar-title-m {
+  font-family: var(--font-ar);
+  font-size: 16px;
+  line-height: 24px;
+  font-weight: 700;
+  letter-spacing: 0;
+}
+.ar-title-s {
+  font-family: var(--font-ar);
+  font-size: 14px;
+  line-height: 20px;
+  font-weight: 700;
+  letter-spacing: 0;
+}
+.ar-body-l {
+  font-family: var(--font-ar);
+  font-size: 16px;
+  line-height: 28px;
+  font-weight: 400;
+  letter-spacing: 0;
+}
+.ar-body-m {
+  font-family: var(--font-ar);
+  font-size: 14px;
+  line-height: 24px;
+  font-weight: 400;
+  letter-spacing: 0;
+}
+.ar-body-s {
+  font-family: var(--font-ar);
+  font-size: 12px;
+  line-height: 20px;
+  font-weight: 400;
+  letter-spacing: 0;
+}
+.ar-label-l {
+  font-family: var(--font-ar);
+  font-size: 16px;
+  line-height: 24px;
+  font-weight: 700;
+  letter-spacing: 0;
+}
+.ar-label-m {
+  font-family: var(--font-ar);
+  font-size: 14px;
+  line-height: 20px;
+  font-weight: 700;
+  letter-spacing: 0;
+}
+.ar-label-s {
+  font-family: var(--font-ar);
+  font-size: 12px;
+  line-height: 16px;
+  font-weight: 500;
+  letter-spacing: 0;
+}
+.ar-caption {
+  font-family: var(--font-ar);
+  font-size: 11px;
+  line-height: 16px;
+  font-weight: 500;
+  letter-spacing: 0;
+}
+.ar-footnote {
+  font-family: var(--font-ar);
+  font-size: 11px;
+  line-height: 16px;
+  font-weight: 400;
+  letter-spacing: 0;
+}
+.ar-overline {
+  font-family: var(--font-ar);
+  font-size: 11px;
+  line-height: 16px;
+  font-weight: 700;
+  letter-spacing: 1.2px;
+}
+.en-display-2xl {
+  font-family: var(--font-en);
+  font-size: 48px;
+  line-height: 60px;
+  font-weight: 800;
+  letter-spacing: -1px;
+}
+.en-display-xl {
+  font-family: var(--font-en);
+  font-size: 40px;
+  line-height: 52px;
+  font-weight: 800;
+  letter-spacing: -0.5px;
+}
+.en-display-l {
+  font-family: var(--font-en);
+  font-size: 36px;
+  line-height: 48px;
+  font-weight: 700;
+  letter-spacing: -0.25px;
+}
+.en-heading-h1 {
+  font-family: var(--font-en);
+  font-size: 32px;
+  line-height: 44px;
+  font-weight: 700;
+  letter-spacing: 0;
+}
+.en-heading-h2 {
+  font-family: var(--font-en);
+  font-size: 28px;
+  line-height: 40px;
+  font-weight: 700;
+  letter-spacing: 0;
+}
+.en-heading-h3 {
+  font-family: var(--font-en);
+  font-size: 24px;
+  line-height: 36px;
+  font-weight: 600;
+  letter-spacing: 0;
+}
+.en-heading-h4 {
+  font-family: var(--font-en);
+  font-size: 20px;
+  line-height: 28px;
+  font-weight: 600;
+  letter-spacing: 0;
+}
+.en-heading-h5 {
+  font-family: var(--font-en);
+  font-size: 18px;
+  line-height: 28px;
+  font-weight: 700;
+  letter-spacing: 0;
+}
+.en-heading-h6 {
+  font-family: var(--font-en);
+  font-size: 16px;
+  line-height: 24px;
+  font-weight: 700;
+  letter-spacing: 0;
+}
+.en-title-l {
+  font-family: var(--font-en);
+  font-size: 18px;
+  line-height: 28px;
+  font-weight: 600;
+  letter-spacing: 0;
+}
+.en-title-m {
+  font-family: var(--font-en);
+  font-size: 16px;
+  line-height: 24px;
+  font-weight: 600;
+  letter-spacing: 0;
+}
+.en-title-s {
+  font-family: var(--font-en);
+  font-size: 14px;
+  line-height: 20px;
+  font-weight: 600;
+  letter-spacing: 0;
+}
+.en-body-l {
+  font-family: var(--font-en);
+  font-size: 16px;
+  line-height: 28px;
+  font-weight: 400;
+  letter-spacing: 0;
+}
+.en-body-m {
+  font-family: var(--font-en);
+  font-size: 14px;
+  line-height: 24px;
+  font-weight: 400;
+  letter-spacing: 0;
+}
+.en-body-s {
+  font-family: var(--font-en);
+  font-size: 12px;
+  line-height: 20px;
+  font-weight: 400;
+  letter-spacing: 0;
+}
+.en-label-l {
+  font-family: var(--font-en);
+  font-size: 16px;
+  line-height: 24px;
+  font-weight: 600;
+  letter-spacing: 0;
+}
+.en-label-m {
+  font-family: var(--font-en);
+  font-size: 14px;
+  line-height: 20px;
+  font-weight: 600;
+  letter-spacing: 0;
+}
+.en-label-s {
+  font-family: var(--font-en);
+  font-size: 12px;
+  line-height: 16px;
+  font-weight: 500;
+  letter-spacing: 0;
+}
+.en-caption {
+  font-family: var(--font-en);
+  font-size: 11px;
+  line-height: 16px;
+  font-weight: 500;
+  letter-spacing: 0;
+}
+.en-footnote {
+  font-family: var(--font-en);
+  font-size: 11px;
+  line-height: 16px;
+  font-weight: 400;
+  letter-spacing: 0;
+}
+.en-overline {
+  font-family: var(--font-en);
+  font-size: 11px;
+  line-height: 16px;
+  font-weight: 600;
+  letter-spacing: 1.2px;
+}
+.ar-desktop-display-2xl {
+  font-family: var(--font-ar);
+  font-size: 72px;
+  line-height: 92px;
+  font-weight: 900;
+  letter-spacing: -1px;
+}
+.ar-desktop-display-xl {
+  font-family: var(--font-ar);
+  font-size: 56px;
+  line-height: 72px;
+  font-weight: 900;
+  letter-spacing: -0.5px;
+}
+.ar-desktop-display-l {
+  font-family: var(--font-ar);
+  font-size: 48px;
+  line-height: 64px;
+  font-weight: 800;
+  letter-spacing: -0.25px;
+}
+.ar-desktop-heading-h1 {
+  font-family: var(--font-ar);
+  font-size: 48px;
+  line-height: 64px;
+  font-weight: 800;
+  letter-spacing: 0;
+}
+.ar-desktop-heading-h2 {
+  font-family: var(--font-ar);
+  font-size: 40px;
+  line-height: 52px;
+  font-weight: 800;
+  letter-spacing: 0;
+}
+.ar-desktop-heading-h3 {
+  font-family: var(--font-ar);
+  font-size: 32px;
+  line-height: 44px;
+  font-weight: 700;
+  letter-spacing: 0;
+}
+.ar-desktop-heading-h4 {
+  font-family: var(--font-ar);
+  font-size: 24px;
+  line-height: 32px;
+  font-weight: 700;
+  letter-spacing: 0;
+}
+.ar-desktop-heading-h5 {
+  font-family: var(--font-ar);
+  font-size: 20px;
+  line-height: 28px;
+  font-weight: 800;
+  letter-spacing: 0;
+}
+.ar-desktop-heading-h6 {
+  font-family: var(--font-ar);
+  font-size: 18px;
+  line-height: 28px;
+  font-weight: 800;
+  letter-spacing: 0;
+}
+.ar-desktop-body-l {
+  font-family: var(--font-ar);
+  font-size: 18px;
+  line-height: 32px;
+  font-weight: 400;
+  letter-spacing: 0;
+}
+.ar-desktop-body-m {
+  font-family: var(--font-ar);
+  font-size: 16px;
+  line-height: 28px;
+  font-weight: 400;
+  letter-spacing: 0;
+}
+.ar-desktop-body-s {
+  font-family: var(--font-ar);
+  font-size: 14px;
+  line-height: 24px;
+  font-weight: 400;
+  letter-spacing: 0;
+}
+.en-desktop-display-2xl {
+  font-family: var(--font-en);
+  font-size: 72px;
+  line-height: 92px;
+  font-weight: 800;
+  letter-spacing: -1px;
+}
+.en-desktop-display-xl {
+  font-family: var(--font-en);
+  font-size: 56px;
+  line-height: 72px;
+  font-weight: 800;
+  letter-spacing: -0.5px;
+}
+.en-desktop-display-l {
+  font-family: var(--font-en);
+  font-size: 48px;
+  line-height: 64px;
+  font-weight: 700;
+  letter-spacing: -0.25px;
+}
+.en-desktop-heading-h1 {
+  font-family: var(--font-en);
+  font-size: 48px;
+  line-height: 64px;
+  font-weight: 700;
+  letter-spacing: 0;
+}
+.en-desktop-heading-h2 {
+  font-family: var(--font-en);
+  font-size: 40px;
+  line-height: 52px;
+  font-weight: 700;
+  letter-spacing: 0;
+}
+.en-desktop-heading-h3 {
+  font-family: var(--font-en);
+  font-size: 32px;
+  line-height: 44px;
+  font-weight: 600;
+  letter-spacing: 0;
+}
+.en-desktop-heading-h4 {
+  font-family: var(--font-en);
+  font-size: 24px;
+  line-height: 32px;
+  font-weight: 600;
+  letter-spacing: 0;
+}
+.en-desktop-heading-h5 {
+  font-family: var(--font-en);
+  font-size: 20px;
+  line-height: 28px;
+  font-weight: 700;
+  letter-spacing: 0;
+}
+.en-desktop-heading-h6 {
+  font-family: var(--font-en);
+  font-size: 18px;
+  line-height: 28px;
+  font-weight: 700;
+  letter-spacing: 0;
+}
+.en-desktop-body-l {
+  font-family: var(--font-en);
+  font-size: 18px;
+  line-height: 32px;
+  font-weight: 400;
+  letter-spacing: 0;
+}
+.en-desktop-body-m {
+  font-family: var(--font-en);
+  font-size: 16px;
+  line-height: 28px;
+  font-weight: 400;
+  letter-spacing: 0;
+}
+.en-desktop-body-s {
+  font-family: var(--font-en);
+  font-size: 14px;
+  line-height: 24px;
+  font-weight: 400;
+  letter-spacing: 0;
+}
+.number-display {
+  font-family: var(--font-num);
+  font-size: 40px;
+  line-height: 48px;
+  font-weight: 700;
+  letter-spacing: 0;
+}
+.number-xl {
+  font-family: var(--font-num);
+  font-size: 32px;
+  line-height: 40px;
+  font-weight: 700;
+  letter-spacing: 0;
+}
+.number-l {
+  font-family: var(--font-num);
+  font-size: 24px;
+  line-height: 32px;
+  font-weight: 700;
+  letter-spacing: 0;
+}
+.number-m {
+  font-family: var(--font-num);
+  font-size: 20px;
+  line-height: 28px;
+  font-weight: 600;
+  letter-spacing: 0;
+}
+.number-s {
+  font-family: var(--font-num);
+  font-size: 16px;
+  line-height: 24px;
+  font-weight: 600;
+  letter-spacing: 0;
+}
+.number-xs {
+  font-family: var(--font-num);
+  font-size: 14px;
+  line-height: 20px;
+  font-weight: 600;
+  letter-spacing: 0;
+}
+.number-2xs {
+  font-family: var(--font-num);
+  font-size: 12px;
+  line-height: 16px;
+  font-weight: 500;
+  letter-spacing: 0;
+}
+.number-desktop-display {
+  font-family: var(--font-num);
+  font-size: 56px;
+  line-height: 64px;
+  font-weight: 700;
+  letter-spacing: 0;
+}
+.number-desktop-xl {
+  font-family: var(--font-num);
+  font-size: 40px;
+  line-height: 48px;
+  font-weight: 700;
+  letter-spacing: 0;
+}
+.number-desktop-l {
+  font-family: var(--font-num);
+  font-size: 32px;
+  line-height: 40px;
+  font-weight: 700;
+  letter-spacing: 0;
+}
+.number-desktop-m {
+  font-family: var(--font-num);
+  font-size: 24px;
+  line-height: 32px;
+  font-weight: 600;
+  letter-spacing: 0;
+}

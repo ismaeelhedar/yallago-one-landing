@@ -1,0 +1,285 @@
+.steps {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-40);
+  background: var(--surface-page);
+}
+
+/* Steps beside the phone that walks through them */
+.layout {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 520px);
+  align-items: center;
+  gap: var(--layout-grid-gutter-desktop);
+}
+
+.list {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  list-style: none;
+}
+
+/*
+ * Inactive steps stay fully legible (no opacity fade, AA contrast); the active one is
+ * marked by its fill, border, shadow, brand number and the progress bar.
+ */
+.step {
+  position: relative;
+  display: flex;
+  align-items: flex-start;
+  gap: 24px;
+  width: 100%;
+  padding: 24px 28px;
+  overflow: hidden;
+  border: 1px solid transparent;
+  border-radius: var(--radius-lg);
+  background: var(--neutral-50);
+  text-align: start;
+  font: inherit;
+  cursor: pointer;
+  transition:
+    background-color 500ms ease-in-out,
+    border-color 500ms ease-in-out,
+    box-shadow 500ms ease-in-out,
+    scale 120ms ease-out;
+}
+
+.step:hover {
+  border-color: var(--border-default);
+}
+
+.step:active {
+  scale: 0.98;
+}
+
+.step:focus-visible {
+  outline: none;
+  box-shadow: var(--focus-default);
+}
+
+/* Active step reads like the site's selected service card */
+.active,
+.active:hover {
+  background: var(--blue-50);
+  border-color: var(--brand-border);
+  box-shadow: var(--shadow-md);
+}
+
+.number {
+  font: var(--text-number-desktop-l);
+  color: var(--text-tertiary);
+  transition: color 500ms ease-in-out;
+}
+
+.active .number {
+  color: var(--text-brand);
+}
+
+.text {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  padding-top: 4px;
+}
+
+.title {
+  font: var(--text-ar-title-l);
+  color: var(--text-primary);
+}
+
+.body {
+  font: var(--text-ar-desktop-body-m);
+  color: var(--text-secondary);
+}
+
+/* Lasts as long as the step's screens; fills from the start (right) edge */
+.progress {
+  position: absolute;
+  inset: auto 0 0;
+  height: 3px;
+  background: var(--action-primary);
+  transform-origin: right;
+  animation: progress var(--step-ms, 3000ms) linear both;
+}
+
+@keyframes progress {
+  from {
+    transform: scaleX(0);
+  }
+}
+
+/* ── Phone stage ── */
+.stage {
+  --px: 0;
+  --py: 0;
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 16px;
+  padding: 40px 0 24px;
+  overflow: hidden;
+  border-radius: var(--radius-2xl);
+  border: 1px solid var(--blue-100);
+  background:
+    radial-gradient(60% 50% at 50% 45%, var(--c-white) 0%, var(--alpha-white-0) 100%),
+    var(--blue-50);
+}
+
+.phoneButton {
+  --phone-unit: 0.72px;
+  display: block;
+  padding: 0;
+  border: 0;
+  border-radius: 50px;
+  background: none;
+  cursor: pointer;
+}
+
+.phoneButton:focus-visible {
+  outline: none;
+  box-shadow: var(--focus-default);
+}
+
+.phonePose {
+  display: block;
+  transform: perspective(1800px) rotateY(calc(var(--px) * 9deg)) rotateX(calc(var(--py) * -7deg));
+  transition: transform 500ms ease-out;
+}
+
+.phoneButton:active .phonePose {
+  scale: 0.985;
+}
+
+.hint {
+  font: var(--text-ar-label-m);
+  color: var(--text-tertiary);
+}
+
+/*
+ * 393 mobile frame: one card holds everything — step numbers, the phone, and the active
+ * step's words under it — so the visitor never scrolls away from the phone to read.
+ */
+@media (max-width: 1023px) {
+  .steps {
+    gap: 12px;
+  }
+
+  .layout {
+    display: block;
+    margin-top: 12px;
+  }
+
+  .list {
+    display: none;
+  }
+
+  .stage {
+    gap: 14px;
+    padding: 18px 16px 18px;
+    border-radius: 24px;
+  }
+
+  .phoneButton {
+    --phone-unit: calc(min(196px, 52vw) / 417);
+  }
+
+  .dots {
+    display: flex;
+    gap: 8px;
+  }
+
+  .dot {
+    position: relative;
+    min-width: 52px;
+    padding: 6px 12px;
+    overflow: hidden;
+    border: 1px solid var(--border-default);
+    border-radius: var(--radius-chip);
+    background: var(--c-white);
+    color: var(--text-tertiary);
+    font: 700 13px/18px var(--font-num);
+    cursor: pointer;
+    transition:
+      background-color 300ms ease,
+      color 300ms ease,
+      border-color 300ms ease;
+  }
+
+  .dotDone {
+    color: var(--text-secondary);
+  }
+
+  .dotActive {
+    border-color: var(--brand-border);
+    background: var(--blue-100);
+    color: var(--blue-800);
+  }
+
+  .dot:focus-visible {
+    outline: none;
+    box-shadow: var(--focus-default);
+  }
+
+  .dotProgress {
+    position: absolute;
+    inset: auto 0 0;
+    height: 2px;
+    background: var(--action-primary);
+    transform-origin: right;
+    animation: progress var(--step-ms, 3000ms) linear both;
+  }
+
+  .caption {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 4px;
+    /* Room for a two-line body, so the phone never jumps between steps */
+    min-height: 84px;
+    text-align: center;
+    animation: captionIn 350ms ease-out;
+  }
+
+  .captionTitle {
+    font: var(--text-ar-title-l);
+    color: var(--text-primary);
+  }
+
+  .captionBody {
+    max-width: 300px;
+    font: var(--text-ar-body-m);
+    color: var(--text-secondary);
+  }
+
+  .hint {
+    font: var(--text-ar-body-s);
+    color: var(--text-tertiary);
+  }
+}
+
+@keyframes captionIn {
+  from {
+    opacity: 0;
+    translate: 0 8px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .step,
+  .number,
+  .title,
+  .phonePose {
+    transition: none;
+  }
+
+  .progress,
+  .dotProgress {
+    display: none;
+  }
+
+  .caption {
+    animation: none;
+  }
+}

@@ -1,0 +1,116 @@
+.final {
+  background: var(--surface-page);
+  scroll-margin-top: 24px;
+}
+
+.banner {
+  position: relative;
+  display: flex;
+  align-items: center;
+  gap: var(--space-64);
+  padding: var(--space-64);
+  overflow: hidden;
+  border-radius: var(--radius-3xl);
+  /* Brand blue with the constellation, matching the site's footer right below */
+  background: url("/landing/footer/network.svg") center / cover no-repeat, var(--brand-primary);
+}
+
+.text,
+.visual {
+  position: relative;
+  flex: 1 1 0;
+  min-width: 0;
+}
+
+.text {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 24px;
+}
+
+.title {
+  font: var(--text-ar-desktop-display-xl);
+  font-size: calc(56 * var(--u));
+  line-height: calc(72 * var(--u));
+  letter-spacing: -0.5px;
+  color: var(--c-white);
+  white-space: nowrap;
+}
+
+.body {
+  font: var(--text-ar-desktop-body-l);
+  color: var(--alpha-white-85);
+}
+
+/* The card is drawn for a 544px column (1440 frame); it scales with the column below that */
+.visual {
+  --gift-unit: min(1px, calc((50vw - 176px) / 544));
+  display: flex;
+  justify-content: center;
+}
+
+.thanks {
+  margin-bottom: -12px;
+  font: var(--text-ar-label-l);
+  color: var(--yellow-200);
+}
+
+.desktopActions {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 24px;
+  width: 100%;
+}
+
+.qr {
+  max-width: 360px;
+  color: var(--alpha-white-85);
+}
+
+/* ── Below 1024: the 393 mobile frame (final) — a rounded blue card, centred, card on top ─ */
+@media (max-width: 1023px) {
+  .final {
+    padding: 32px 16px 48px;
+  }
+
+  .banner {
+    flex-direction: column-reverse;
+    align-items: center;
+    gap: 12px;
+    max-width: 640px;
+    margin: 0 auto;
+    padding: 40px 20px;
+    border-radius: 28px;
+  }
+
+  .text {
+    align-items: center;
+    gap: 12px;
+    width: 100%;
+    text-align: center;
+  }
+
+  .thanks {
+    margin-bottom: 0;
+    font: var(--text-ar-label-m);
+  }
+
+  .title {
+    font: var(--text-ar-display-xl);
+    letter-spacing: -0.5px;
+    white-space: normal;
+  }
+
+  .body {
+    font: var(--text-ar-body-l);
+  }
+
+  /* Hero Card at 314.4 × 240 (0.625 of the desktop instance) */
+  .visual {
+    --gift-unit: min(0.625px, calc((100vw - 72px) / 503.04));
+    flex: none;
+    width: 100%;
+  }
+}

@@ -1,0 +1,21 @@
+.picker {
+  width: 100%;
+}
+
+/* "اختر متجرك": the badges pulse twice */
+.pulse {
+  animation: pulse 900ms ease-in-out 2;
+}
+
+@keyframes pulse {
+  50% {
+    scale: 1.06;
+    filter: drop-shadow(0 0 16px rgb(255 198 51 / 0.55));
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .pulse {
+    animation: none;
+  }
+}

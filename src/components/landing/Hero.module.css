@@ -1,0 +1,298 @@
+/* LP.04 · hero — on white, with the yallago.net bar and header above it */
+.hero {
+  position: relative;
+  overflow: hidden;
+  background: var(--surface-page);
+  color: var(--text-primary);
+}
+
+/* The site's blue announcement bar */
+.topBar {
+  padding: 10px 24px;
+  background: var(--brand-primary);
+  color: var(--c-white);
+  font: var(--text-ar-label-m);
+  text-align: center;
+}
+
+/*
+ * --u is "1px of the 1440 frame": 1px from 1440 up, shrinking with the viewport below it,
+ * so the headline, text column and card keep the Figma proportions on laptop screens.
+ */
+.inner {
+  --u: min(1px, calc(100vw / 1440));
+  position: relative;
+  max-width: calc(var(--content-max-width-desktop) + 2 * var(--layout-grid-margin-desktop));
+  min-height: calc(126px + 620 * var(--u));
+  margin: 0 auto;
+  padding: 170px var(--layout-grid-margin-desktop) calc(96 * var(--u));
+}
+
+/* Not in the Figma frame: links the page to the WhatsApp message's header image */
+.pill {
+  position: relative;
+  z-index: 1;
+  width: fit-content;
+  margin-bottom: 16px;
+  padding: 6px 14px;
+  border-radius: var(--radius-chip);
+  background: var(--blue-100);
+  color: var(--blue-800);
+  font: var(--text-ar-label-m);
+  animation: rise 650ms ease-out both;
+}
+
+/* ── Header: logo, then the blue pill of links like the site ── */
+.nav {
+  position: absolute;
+  inset: 28px var(--layout-grid-margin-desktop) auto;
+  z-index: 4;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+
+.lockup {
+  display: flex;
+}
+
+.navPill {
+  display: flex;
+  align-items: center;
+  gap: 4px;
+  padding: 8px;
+  border-radius: var(--radius-lg);
+  background: var(--brand-primary);
+  box-shadow: var(--shadow-md);
+}
+
+.navLink {
+  padding: 8px 14px;
+  border-radius: var(--radius-button);
+  color: var(--c-white);
+  font: var(--text-ar-label-l);
+  white-space: nowrap;
+  transition: background-color 150ms ease;
+}
+
+.navLink:hover {
+  background: var(--alpha-white-16);
+}
+
+.navCta {
+  display: inline-flex;
+  align-items: center;
+  margin-inline-start: 8px;
+  padding: 10px 18px;
+  border: 0;
+  cursor: pointer;
+  border-radius: var(--radius-button);
+  background: var(--c-white);
+  color: var(--text-primary);
+  font: var(--text-ar-label-l);
+  white-space: nowrap;
+  transition: background-color 150ms ease;
+}
+
+.navCta:hover {
+  background: var(--blue-50);
+}
+
+.navLink:focus-visible,
+.navCta:focus-visible {
+  outline: none;
+  box-shadow: var(--focus-default);
+}
+
+/* ── Text column ─────────────────────────────────── */
+.text {
+  --hl: calc(120 * var(--u)); /* headline size */
+  position: relative;
+  z-index: 1;
+  width: calc(640 * var(--u));
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+}
+
+.eyebrow {
+  font: var(--text-ar-desktop-heading-h5);
+  letter-spacing: 0.03em;
+  color: var(--text-brand);
+}
+
+.headline {
+  position: relative;
+  z-index: 1;
+  margin-top: 12px;
+  font: 800 var(--hl) / 1.1 var(--font-ar);
+  letter-spacing: -0.01em;
+  white-space: nowrap;
+}
+
+/*
+ * Below the letters' tails and dots (ر، م and the dot of ج), and behind the headline in
+ * case they still touch: 186px down and 600 × 33 at a 120px headline.
+ */
+.arrow {
+  position: absolute;
+  z-index: 0;
+  top: calc(40px + var(--hl) * 1.22);
+  right: 0;
+  width: calc(var(--hl) * 5);
+  height: auto;
+  max-width: none;
+  transform-origin: center;
+}
+
+.sub {
+  margin-top: calc(48px + var(--hl) * 0.2);
+  width: 560px;
+  max-width: 100%;
+  font: var(--text-ar-desktop-body-l);
+  color: var(--text-secondary);
+}
+
+.ctaRow {
+  margin-top: 40px;
+  display: flex;
+  align-items: center;
+  gap: 24px;
+}
+
+.micro {
+  font: var(--text-ar-label-m);
+  color: var(--text-tertiary);
+  white-space: nowrap;
+}
+
+/* ── Entrance (Figma timeline, played once) ─────── */
+@keyframes rise {
+  from {
+    opacity: 0;
+    transform: translateY(28px);
+  }
+}
+
+@keyframes draw {
+  from {
+    transform: scaleX(0);
+  }
+}
+
+.eyebrow,
+.headline,
+.sub,
+.ctaRow {
+  animation: rise 650ms ease-out both;
+}
+
+.eyebrow {
+  animation-delay: 100ms;
+}
+
+.headline {
+  animation-delay: 250ms;
+}
+
+.sub {
+  animation-delay: 550ms;
+}
+
+.ctaRow {
+  animation-delay: 700ms;
+}
+
+.arrow {
+  animation: draw 600ms ease-out 500ms both;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .pill,
+  .eyebrow,
+  .headline,
+  .sub,
+  .ctaRow,
+  .arrow {
+    animation: none;
+  }
+}
+
+/* ── Below 1024: the 393 mobile frame (Hero · LP.04), centred on tablets ─ */
+@media (max-width: 1023px) {
+  .inner {
+    min-height: 0;
+    max-width: 640px;
+    padding: 92px 24px 6px;
+  }
+
+  .nav {
+    inset: 18px 24px auto;
+  }
+
+  /* One blue button, like the site's mobile menu button */
+  .navPill {
+    padding: 0;
+    border-radius: var(--radius-button);
+  }
+
+  .navCta,
+  .navCta:hover {
+    margin: 0;
+    padding: 10px 16px;
+    background: transparent;
+    color: var(--c-white);
+    font: var(--text-ar-label-m);
+  }
+
+  /* 76 + pill (34) + 10 puts the eyebrow at y = 120 */
+  .pill {
+    margin-bottom: 10px;
+  }
+
+  .text {
+    --hl: 66px;
+    width: 100%;
+  }
+
+  .eyebrow {
+    font-size: 14px;
+  }
+
+  .headline {
+    line-height: 1;
+  }
+
+  /* 327 × 18 under the headline, at y = 211.7 in the frame */
+  .arrow {
+    top: calc(32px + var(--hl) * 1.14);
+    width: calc(var(--hl) * 4.955);
+  }
+
+  .sub {
+    margin-top: calc(56px + var(--hl) * 0.2);
+    width: 320px;
+    font: var(--text-ar-body-l);
+    color: var(--text-secondary);
+  }
+
+  /* In the frame the note runs 10px past the text column's edge; only wrap on narrower phones */
+  .ctaRow {
+    margin-top: 25px;
+    flex-wrap: nowrap;
+    gap: 16px;
+    margin-inline-end: -10px;
+  }
+
+  .micro {
+    font: var(--text-ar-body-s);
+    color: var(--text-tertiary);
+  }
+}
+
+@media (max-width: 379px) {
+  .ctaRow {
+    flex-wrap: wrap;
+    margin-inline-end: 0;
+  }
+}

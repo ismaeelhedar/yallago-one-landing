@@ -1,0 +1,207 @@
+.faq {
+  background: var(--neutral-50);
+}
+
+.row {
+  display: flex;
+  align-items: flex-start;
+  gap: var(--space-64);
+}
+
+.title {
+  flex: none;
+  width: 400px;
+}
+
+.lead {
+  font: var(--text-ar-desktop-body-l);
+  color: var(--text-secondary);
+}
+
+.list {
+  flex: 1;
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+/* FAQ Item — Closed ⇄ Open, 300ms ease-in-out; separate cards like the site's FAQ */
+.item {
+  padding-inline: 24px;
+  border-radius: var(--radius-lg);
+  background: var(--surface-page);
+  transition: background-color 300ms ease-in-out;
+}
+
+.open {
+  background: var(--blue-100);
+}
+
+.open .question {
+  color: var(--blue-800);
+}
+
+.question {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  width: 100%;
+  padding: 20px 0;
+  border: 0;
+  background: none;
+  color: var(--text-primary);
+  font: var(--text-ar-title-l);
+  text-align: start;
+  cursor: pointer;
+  transition: padding-bottom 300ms ease-in-out;
+}
+
+.open .question {
+  padding-bottom: 8px;
+}
+
+.question:focus-visible {
+  outline: none;
+  box-shadow: var(--focus-default);
+  border-radius: 4px;
+}
+
+.icon {
+  flex: none;
+  transition: transform 300ms ease-in-out;
+}
+
+.open .icon {
+  transform: rotate(45deg);
+}
+
+.answerWrap {
+  display: grid;
+  grid-template-rows: 0fr;
+  transition:
+    grid-template-rows 300ms ease-in-out,
+    opacity 300ms ease-in-out;
+  opacity: 0;
+}
+
+.open .answerWrap {
+  grid-template-rows: 1fr;
+  opacity: 1;
+}
+
+.answerInner {
+  min-height: 0;
+  overflow: hidden;
+}
+
+.answer {
+  padding-bottom: 20px;
+  color: var(--text-secondary);
+  font: var(--text-ar-desktop-body-m);
+}
+
+/* ── "لديك سؤال آخر؟" → WhatsApp (not in the Figma frame; built from tokens) ── */
+.ask {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  margin-top: 4px;
+  padding: 20px 24px;
+  border: 1px dashed var(--brand-border);
+  border-radius: var(--radius-lg);
+  background: var(--surface-page);
+}
+
+.askText {
+  display: flex;
+  flex-direction: column;
+  font: var(--text-ar-title-m);
+  color: var(--text-primary);
+}
+
+.askSub {
+  font: var(--text-ar-desktop-body-s);
+  color: var(--text-secondary);
+}
+
+/* Button · Outline · Medium */
+.askButton {
+  flex: none;
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 10px 20px;
+  border: 1px solid var(--action-primary);
+  border-radius: var(--radius-button);
+  color: var(--text-link);
+  font: var(--text-ar-label-l);
+  white-space: nowrap;
+  transition:
+    background-color 150ms ease,
+    scale 120ms ease-out;
+}
+
+.askButton:hover {
+  background: var(--blue-50);
+}
+
+.askButton:active {
+  scale: 0.97;
+}
+
+.askButton:focus-visible {
+  outline: none;
+  box-shadow: var(--focus-default);
+}
+
+@media (max-width: 1023px) {
+  .row {
+    flex-direction: column;
+    gap: 24px;
+  }
+
+  .title {
+    width: 100%;
+  }
+
+  .list {
+    width: 100%;
+  }
+
+  .item {
+    padding-inline: 16px;
+  }
+
+  .question {
+    font: var(--text-ar-title-m);
+  }
+
+  .answer {
+    font: var(--text-ar-body-m);
+  }
+
+  .ask {
+    flex-direction: column;
+    align-items: stretch;
+    padding: 20px;
+  }
+
+  .askSub {
+    font: var(--text-ar-body-s);
+  }
+
+  .askButton {
+    justify-content: center;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .icon,
+  .question,
+  .answerWrap {
+    transition: none;
+  }
+}

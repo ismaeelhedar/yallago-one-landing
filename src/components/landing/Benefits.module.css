@@ -1,0 +1,338 @@
+.benefits {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-40);
+}
+
+.row {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: var(--layout-grid-gutter-desktop);
+}
+
+/* Benefit · ديسكتوب — Default ⇄ Hover (250ms in, 400ms out) */
+.card {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 8px;
+  padding: 32px;
+  border: 1px solid transparent;
+  border-radius: var(--radius-2xl);
+  background: var(--neutral-50);
+  transition:
+    background-color 400ms ease-out,
+    border-color 400ms ease-out,
+    box-shadow 400ms ease-out;
+}
+
+.featured {
+  border-color: var(--blue-100);
+  background: var(--blue-50);
+}
+
+.card:hover {
+  background: var(--blue-50);
+  border-color: var(--brand-border);
+  box-shadow: var(--shadow-md);
+  transition-duration: 250ms;
+}
+
+.tile {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 64px;
+  height: 64px;
+  /* Figma: 8 gap + 24 spacer + 8 gap before the number */
+  margin-bottom: 32px;
+  border-radius: 20px;
+  background: var(--c-white);
+  transition: transform 400ms ease-out;
+}
+
+.card:hover .tile {
+  transform: rotate(8deg);
+  transition-duration: 250ms;
+}
+
+.icon {
+  position: relative;
+  width: 48px;
+  height: 48px;
+  overflow: hidden;
+}
+
+.iconFull {
+  width: 48px;
+  height: 48px;
+}
+
+.layer {
+  position: absolute;
+}
+
+.layer img {
+  position: absolute;
+  width: 100%;
+  height: 100%;
+  max-width: none;
+}
+
+.groceryBadge {
+  inset: 12.65% 9.38% 4.17% 3.43%;
+}
+
+.groceryBadge img {
+  left: -2.15%;
+  top: -2.25%;
+  width: 102.15%;
+  height: 102.25%;
+}
+
+.grocery3d {
+  inset: 12.31% 8.1% 13.63% 8.17%;
+}
+
+.grocery3d img {
+  inset: 0;
+}
+
+.taxiBadge {
+  inset: 12.65% 0.76% 4.17% 0.76%;
+}
+
+.taxiBadge img {
+  left: -1.35%;
+  top: -2.25%;
+  width: 101.35%;
+  height: 102.25%;
+}
+
+/* Desktop card reads tile → value → title/body; the DOM keeps the mobile row order */
+.value {
+  order: 1;
+  font: var(--text-number-desktop-display);
+  color: var(--text-primary);
+  white-space: nowrap;
+  transition: color 400ms ease-out;
+}
+
+.featured .value,
+.card:hover .value {
+  color: var(--text-brand);
+}
+
+.currency {
+  font: 700 20px/28px var(--font-ar);
+}
+
+.text {
+  order: 2;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.title {
+  font: var(--text-ar-title-l);
+  color: var(--text-primary);
+}
+
+.body {
+  font: var(--text-ar-desktop-body-m);
+  color: var(--text-secondary);
+}
+
+.lead {
+  max-width: 560px;
+  font: var(--text-ar-desktop-body-l);
+  color: var(--text-secondary);
+}
+
+.miniWrap {
+  display: flex;
+  align-items: flex-end;
+}
+
+/* Card footer that uses the space under the copy (desktop only) */
+.meta {
+  order: 3;
+  margin-top: auto;
+  padding-top: 16px;
+  border-top: 1px solid var(--border-default);
+  font: var(--text-ar-label-m);
+  color: var(--text-secondary);
+}
+
+.text {
+  margin-bottom: 16px;
+}
+
+/* Press feedback */
+.card {
+  transition-property: background-color, border-color, box-shadow, scale;
+}
+
+.card:active {
+  scale: 0.98;
+  transition-duration: 120ms;
+}
+
+/* Hover instructions only make sense with a mouse (and the mobile frame drops them) */
+@media (hover: none), (max-width: 1023px) {
+  .hoverHint {
+    display: none;
+  }
+}
+
+/* ── Monthly savings strip (not in the Figma frame; built from its tokens) ── */
+.summary {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 24px;
+  padding: 24px 32px;
+  border: 1px solid var(--blue-100);
+  border-radius: var(--radius-2xl);
+  background: var(--blue-50);
+}
+
+.summaryText {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+
+.summaryLabel {
+  font: var(--text-ar-title-l);
+  color: var(--text-primary);
+}
+
+.summaryBody {
+  font: var(--text-ar-desktop-body-s);
+  color: var(--text-secondary);
+}
+
+.summaryValue {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  justify-content: flex-end;
+  gap: 4px 8px;
+  white-space: nowrap;
+}
+
+.summaryUpTo,
+.summaryCurrency {
+  font: 700 20px/28px var(--font-ar);
+  color: var(--text-brand);
+}
+
+.summaryNumber {
+  font: var(--text-number-desktop-display);
+  color: var(--text-brand);
+}
+
+.summaryPlus {
+  flex-basis: 100%;
+  text-align: end;
+  font: var(--text-ar-label-m);
+  color: var(--text-primary);
+}
+
+.footnote {
+  font: var(--text-ar-desktop-body-s);
+  color: var(--text-secondary);
+}
+
+/* ── Below 1024: the 393 mobile frame (benefits) ─ */
+@media (max-width: 1023px) {
+  .benefits {
+    gap: 12px;
+  }
+
+  .row {
+    grid-template-columns: 1fr;
+    gap: 12px;
+    margin-top: 12px;
+  }
+
+  /* BenefitPress: icon tile · title/body · value, in one row */
+  .card {
+    flex-direction: row;
+    align-items: center;
+    gap: 16px;
+    padding: 20px;
+  }
+
+  .tile {
+    flex: none;
+    width: 56px;
+    height: 56px;
+    margin-bottom: 0;
+    border-radius: 17.5px;
+  }
+
+  .icon,
+  .iconFull {
+    width: 42px;
+    height: 42px;
+  }
+
+  .text {
+    order: 0;
+    flex: 1;
+    min-width: 0;
+    gap: 4px;
+    margin-bottom: 0;
+  }
+
+  .lead {
+    font: var(--text-ar-body-l);
+  }
+
+  .value {
+    order: 0;
+    font: var(--text-number-desktop-l);
+  }
+
+  .currency {
+    font-size: 18px;
+  }
+
+  .body {
+    font: var(--text-ar-body-m);
+  }
+
+  .summary {
+    flex-direction: column;
+    align-items: stretch;
+    gap: 12px;
+    padding: 20px;
+  }
+
+  .summaryValue {
+    justify-content: flex-start;
+  }
+
+  .summaryPlus {
+    text-align: start;
+  }
+
+  .summaryNumber {
+    font: var(--text-number-desktop-xl);
+  }
+
+  .footnote {
+    font: var(--text-ar-body-s);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .card,
+  .tile,
+  .value {
+    transition: none;
+  }
+}
